@@ -35,7 +35,18 @@ Text to image.
 | style 1, style 2 | Artist tags. Each style is encoded as quality + that style + positive prompt. An empty style is just quality + positive prompt. |
 | positive prompt, negative prompt | |
 
-**style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages. A style that no stage picks is not encoded.
+**style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.
+
+### Dropping tags
+
+The *Prompt per pass* node inside the subgraph can remove tags from the positive prompt for some passes and keep them for others.
+
+| On the node | Saved value | Notes |
+|---|---|---|
+| `drop_tags` | empty | Tags separated by commas. Whole tags only; letter case is ignored. |
+| `drop_first_pass`, `drop_hires`, `drop_face`, `drop_hands` | **off** | On = that pass gets the positive prompt without those tags. |
+
+Quality, the styles and the negative prompt are not filtered.
 
 ### Settings
 
