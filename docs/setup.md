@@ -19,7 +19,7 @@ Install with ComfyUI-Manager (**Install Custom Nodes**), or `git clone` into `Co
 
 | Pack | Needed by | Used for | Install |
 |---|---|---|---|
-| [mines-pack](https://github.com/kuromatcha/mines-pack) | Anima, LLLite, Inpaint | Prompt, prompt per pass and pick style nodes, inpaint crop and stitch, settings-node layout | `git clone https://github.com/kuromatcha/mines-pack.git` (not in Manager) |
+| [mines-pack](https://github.com/kuromatcha/mines-pack) | Anima, LLLite, Inpaint | Prompt, prompt per pass (positive and negative) and pick style nodes, inpaint crop and stitch, settings-node layout | `git clone https://github.com/kuromatcha/mines-pack.git` (not in Manager) |
 | [ComfyUI Impact Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) and [Impact Subpack](https://github.com/ltdrdata/ComfyUI-Impact-Subpack) | Anima, LLLite | Face and hand detailers | Manager |
 | [SesquiLSR](https://github.com/LoganBooker/SesquiLSR) | Anima, LLLite | Hires fix (latent upscale) | git |
 | [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) | LLLite | Lineart extraction | Manager |

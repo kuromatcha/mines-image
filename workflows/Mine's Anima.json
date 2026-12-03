@@ -1,8 +1,8 @@
 {
   "id": "2eb76cb7-e89d-4f8d-b769-ce0d7f314295",
   "revision": 0,
-  "last_node_id": 40,
-  "last_link_id": 118,
+  "last_node_id": 42,
+  "last_link_id": 136,
   "nodes": [
     {
       "id": 2,
@@ -367,10 +367,10 @@
       "title": "Guide",
       "properties": {},
       "widgets_values": [
-        "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora** / **lora strength**: 0 = off. It applies to every stage.\n- **width** / **height**: size of the first pass. **batch size**: pictures per run.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **hires scale** (1.5) and resamples at **hires denoise** (0.4). Off = much faster, for testing.\n- **face detailer** / **hand detailer**: redraw faces and hands. **face denoise** 0.4, **hand denoise** 0.2: higher = more change. Off if none are in the picture.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer, after hand detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt per pass*: type tags in `drop_tags` and switch on the passes that should lose them from the positive prompt.\n- er_sde / simple · shift 3\n- Seeds: random. To keep one: *Sample* → fixed (also *Sample hires* and the detailers).\n- Detailer settings (guide size, detection, steps): the *Face detailer* / *Hand detailer* nodes.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and detailers off until the composition and colors are right.\n2. Fix the seed in *Sample*, turn hires fix and the detailers on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
+        "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora** / **lora strength**: 0 = off. It applies to every stage.\n- **width** / **height**: size of the first pass. **batch size**: pictures per run.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **hires scale** (1.5) and resamples at **hires denoise** (0.4). Off = much faster, for testing.\n- **face detailer** / **hand detailer**: redraw faces and hands. **face denoise** 0.4, **hand denoise** 0.2: higher = more change. Off if none are in the picture.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer, after hand detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt per pass (positive)*: type tags in `drop_tags` and switch on the passes that should lose them. *Negative prompt per pass* does the same for the negative prompt, with its own tag list.\n- Changing a style or a tag list re-runs only the passes that use it.\n- er_sde / simple · shift 3\n- Seeds: random. To keep one: *Sample* → fixed (also *Sample hires* and the detailers).\n- Detailer settings (guide size, detection, steps): the *Face detailer* / *Hand detailer* nodes.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and detailers off until the composition and colors are right.\n2. Fix the seed in *Sample*, turn hires fix and the detailers on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
       ],
       "widgets_values_named": {
-        "text": "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora** / **lora strength**: 0 = off. It applies to every stage.\n- **width** / **height**: size of the first pass. **batch size**: pictures per run.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **hires scale** (1.5) and resamples at **hires denoise** (0.4). Off = much faster, for testing.\n- **face detailer** / **hand detailer**: redraw faces and hands. **face denoise** 0.4, **hand denoise** 0.2: higher = more change. Off if none are in the picture.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer, after hand detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt per pass*: type tags in `drop_tags` and switch on the passes that should lose them from the positive prompt.\n- er_sde / simple · shift 3\n- Seeds: random. To keep one: *Sample* → fixed (also *Sample hires* and the detailers).\n- Detailer settings (guide size, detection, steps): the *Face detailer* / *Hand detailer* nodes.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and detailers off until the composition and colors are right.\n2. Fix the seed in *Sample*, turn hires fix and the detailers on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
+        "text": "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora** / **lora strength**: 0 = off. It applies to every stage.\n- **width** / **height**: size of the first pass. **batch size**: pictures per run.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **hires scale** (1.5) and resamples at **hires denoise** (0.4). Off = much faster, for testing.\n- **face detailer** / **hand detailer**: redraw faces and hands. **face denoise** 0.4, **hand denoise** 0.2: higher = more change. Off if none are in the picture.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer, after hand detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt per pass (positive)*: type tags in `drop_tags` and switch on the passes that should lose them. *Negative prompt per pass* does the same for the negative prompt, with its own tag list.\n- Changing a style or a tag list re-runs only the passes that use it.\n- er_sde / simple · shift 3\n- Seeds: random. To keep one: *Sample* → fixed (also *Sample hires* and the detailers).\n- Detailer settings (guide size, detection, steps): the *Face detailer* / *Hand detailer* nodes.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and detailers off until the composition and colors are right.\n2. Fix the seed in *Sample*, turn hires fix and the detailers on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -394,8 +394,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 8,
-          "lastNodeId": 40,
-          "lastLinkId": 118,
+          "lastNodeId": 42,
+          "lastLinkId": 136,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -413,7 +413,7 @@
         "outputNode": {
           "id": -20,
           "bounding": [
-            3180,
+            2760,
             0,
             128,
             68
@@ -425,7 +425,7 @@
             "name": "quality",
             "type": "STRING",
             "linkIds": [
-              103
+              120
             ],
             "label": "quality"
           },
@@ -434,7 +434,7 @@
             "name": "style_1",
             "type": "STRING",
             "linkIds": [
-              104
+              121
             ],
             "label": "style 1"
           },
@@ -443,7 +443,7 @@
             "name": "style_2",
             "type": "STRING",
             "linkIds": [
-              105
+              122
             ],
             "label": "style 2"
           },
@@ -452,7 +452,7 @@
             "name": "prompt",
             "type": "STRING",
             "linkIds": [
-              106
+              123
             ],
             "label": "positive prompt"
           },
@@ -461,7 +461,7 @@
             "name": "negative_prompt",
             "type": "STRING",
             "linkIds": [
-              107
+              128
             ],
             "label": "negative prompt"
           },
@@ -570,7 +570,7 @@
             "name": "style",
             "type": "INT",
             "linkIds": [
-              108
+              124
             ],
             "label": "hires style"
           },
@@ -597,7 +597,7 @@
             "name": "style_face",
             "type": "INT",
             "linkIds": [
-              109
+              125
             ],
             "label": "face style"
           },
@@ -624,7 +624,7 @@
             "name": "style_hand",
             "type": "INT",
             "linkIds": [
-              110
+              126
             ],
             "label": "hand style"
           }
@@ -652,7 +652,7 @@
             ],
             "size": [
               380,
-              140
+              160
             ],
             "flags": {},
             "order": 9,
@@ -707,11 +707,11 @@
             "type": "VAELoader",
             "pos": [
               0,
-              200
+              660
             ],
             "size": [
               380,
-              140
+              160
             ],
             "flags": {},
             "order": 0,
@@ -754,12 +754,12 @@
             "id": 12,
             "type": "LoraLoaderModelOnly",
             "pos": [
-              420,
-              0
+              0,
+              220
             ],
             "size": [
               380,
-              140
+              160
             ],
             "flags": {},
             "order": 10,
@@ -817,12 +817,12 @@
             "id": 6,
             "type": "ModelSamplingAuraFlow",
             "pos": [
-              420,
-              200
+              0,
+              440
             ],
             "size": [
               380,
-              140
+              160
             ],
             "flags": {},
             "order": 6,
@@ -885,7 +885,7 @@
             "type": "CLIPLoader",
             "pos": [
               0,
-              400
+              880
             ],
             "size": [
               380,
@@ -932,7 +932,8 @@
                 "links": [
                   15,
                   16,
-                  102
+                  119,
+                  127
                 ]
               }
             ],
@@ -955,7 +956,7 @@
             "id": 13,
             "type": "EmptyLatentImage",
             "pos": [
-              1340,
+              920,
               0
             ],
             "size": [
@@ -1023,7 +1024,7 @@
             "id": 14,
             "type": "KSampler",
             "pos": [
-              1340,
+              920,
               220
             ],
             "size": [
@@ -1044,13 +1045,13 @@
                 "localized_name": "positive",
                 "name": "positive",
                 "type": "CONDITIONING",
-                "link": 111
+                "link": 129
               },
               {
                 "localized_name": "negative",
                 "name": "negative",
                 "type": "CONDITIONING",
-                "link": 115
+                "link": 133
               },
               {
                 "localized_name": "latent_image",
@@ -1153,7 +1154,7 @@
             "id": 15,
             "type": "VAEDecode",
             "pos": [
-              1340,
+              920,
               900
             ],
             "size": [
@@ -1197,7 +1198,7 @@
             "id": 16,
             "type": "SesquiLatentUpscale",
             "pos": [
-              1800,
+              1380,
               0
             ],
             "size": [
@@ -1271,7 +1272,7 @@
             "id": 17,
             "type": "KSampler",
             "pos": [
-              1800,
+              1380,
               220
             ],
             "size": [
@@ -1292,13 +1293,13 @@
                 "localized_name": "positive",
                 "name": "positive",
                 "type": "CONDITIONING",
-                "link": 112
+                "link": 130
               },
               {
                 "localized_name": "negative",
                 "name": "negative",
                 "type": "CONDITIONING",
-                "link": 116
+                "link": 134
               },
               {
                 "localized_name": "latent_image",
@@ -1400,7 +1401,7 @@
             "id": 18,
             "type": "VAEDecodeTiled",
             "pos": [
-              1800,
+              1380,
               900
             ],
             "size": [
@@ -1491,8 +1492,8 @@
             "id": 19,
             "type": "ComfySwitchNode",
             "pos": [
-              1800,
-              1160
+              1380,
+              1660
             ],
             "size": [
               380,
@@ -1553,12 +1554,12 @@
             "id": 20,
             "type": "UltralyticsDetectorProvider",
             "pos": [
-              2260,
+              1840,
               0
             ],
             "size": [
               380,
-              120
+              160
             ],
             "flags": {},
             "order": 3,
@@ -1607,8 +1608,8 @@
             "id": 21,
             "type": "FaceDetailer",
             "pos": [
-              2260,
-              180
+              1840,
+              220
             ],
             "size": [
               380,
@@ -1646,13 +1647,13 @@
                 "localized_name": "positive",
                 "name": "positive",
                 "type": "CONDITIONING",
-                "link": 113
+                "link": 131
               },
               {
                 "localized_name": "negative",
                 "name": "negative",
                 "type": "CONDITIONING",
-                "link": 117
+                "link": 135
               },
               {
                 "localized_name": "bbox_detector",
@@ -2059,8 +2060,8 @@
             "id": 22,
             "type": "ComfySwitchNode",
             "pos": [
-              2260,
-              1620
+              1840,
+              1660
             ],
             "size": [
               380,
@@ -2121,12 +2122,12 @@
             "id": 23,
             "type": "UltralyticsDetectorProvider",
             "pos": [
-              2720,
+              2300,
               0
             ],
             "size": [
               380,
-              120
+              160
             ],
             "flags": {},
             "order": 4,
@@ -2175,12 +2176,12 @@
             "id": 24,
             "type": "SAMLoader",
             "pos": [
-              420,
-              400
+              0,
+              1100
             ],
             "size": [
               380,
-              140
+              160
             ],
             "flags": {},
             "order": 5,
@@ -2232,8 +2233,8 @@
             "id": 25,
             "type": "FaceDetailer",
             "pos": [
-              2720,
-              180
+              2300,
+              220
             ],
             "size": [
               380,
@@ -2271,13 +2272,13 @@
                 "localized_name": "positive",
                 "name": "positive",
                 "type": "CONDITIONING",
-                "link": 114
+                "link": 132
               },
               {
                 "localized_name": "negative",
                 "name": "negative",
                 "type": "CONDITIONING",
-                "link": 118
+                "link": 136
               },
               {
                 "localized_name": "bbox_detector",
@@ -2684,8 +2685,8 @@
             "id": 26,
             "type": "ComfySwitchNode",
             "pos": [
-              2720,
-              1620
+              2300,
+              1660
             ],
             "size": [
               380,
@@ -2745,7 +2746,7 @@
             "id": 36,
             "type": "PreviewImage",
             "pos": [
-              1340,
+              920,
               -660
             ],
             "size": [
@@ -2780,7 +2781,7 @@
             "id": 37,
             "type": "PreviewImage",
             "pos": [
-              1800,
+              1380,
               -660
             ],
             "size": [
@@ -2815,7 +2816,7 @@
             "id": 38,
             "type": "PreviewImage",
             "pos": [
-              2260,
+              1840,
               -660
             ],
             "size": [
@@ -2850,7 +2851,7 @@
             "id": 39,
             "type": "PreviewImage",
             "pos": [
-              2720,
+              2300,
               -660
             ],
             "size": [
@@ -2882,15 +2883,15 @@
             }
           },
           {
-            "id": 40,
-            "type": "MinesPromptPasses",
+            "id": 41,
+            "type": "MinesPromptPositive",
             "pos": [
-              880,
+              460,
               0
             ],
             "size": [
               380,
-              760
+              1000
             ],
             "flags": {},
             "order": 34,
@@ -2900,7 +2901,7 @@
                 "localized_name": "clip",
                 "name": "clip",
                 "type": "CLIP",
-                "link": 102
+                "link": 119
               },
               {
                 "localized_name": "drop_tags",
@@ -2951,7 +2952,7 @@
                 "localized_name": "quality",
                 "name": "quality",
                 "type": "STRING",
-                "link": 103,
+                "link": 120,
                 "widget": {
                   "name": "quality"
                 }
@@ -2960,7 +2961,7 @@
                 "localized_name": "style_1",
                 "name": "style_1",
                 "type": "STRING",
-                "link": 104,
+                "link": 121,
                 "widget": {
                   "name": "style_1"
                 }
@@ -2969,7 +2970,7 @@
                 "localized_name": "style_2",
                 "name": "style_2",
                 "type": "STRING",
-                "link": 105,
+                "link": 122,
                 "widget": {
                   "name": "style_2"
                 }
@@ -2978,25 +2979,16 @@
                 "localized_name": "prompt",
                 "name": "prompt",
                 "type": "STRING",
-                "link": 106,
+                "link": 123,
                 "widget": {
                   "name": "prompt"
-                }
-              },
-              {
-                "localized_name": "negative_prompt",
-                "name": "negative_prompt",
-                "type": "STRING",
-                "link": 107,
-                "widget": {
-                  "name": "negative_prompt"
                 }
               },
               {
                 "localized_name": "hires_style",
                 "name": "hires_style",
                 "type": "INT",
-                "link": 108,
+                "link": 124,
                 "widget": {
                   "name": "hires_style"
                 }
@@ -3005,7 +2997,7 @@
                 "localized_name": "face_style",
                 "name": "face_style",
                 "type": "INT",
-                "link": 109,
+                "link": 125,
                 "widget": {
                   "name": "face_style"
                 }
@@ -3014,7 +3006,7 @@
                 "localized_name": "hand_style",
                 "name": "hand_style",
                 "type": "INT",
-                "link": 110,
+                "link": 126,
                 "widget": {
                   "name": "hand_style"
                 }
@@ -3026,7 +3018,7 @@
                 "name": "first pass",
                 "type": "CONDITIONING",
                 "links": [
-                  111
+                  129
                 ]
               },
               {
@@ -3034,7 +3026,7 @@
                 "name": "hires",
                 "type": "CONDITIONING",
                 "links": [
-                  112
+                  130
                 ]
               },
               {
@@ -3042,7 +3034,7 @@
                 "name": "face",
                 "type": "CONDITIONING",
                 "links": [
-                  113
+                  131
                 ]
               },
               {
@@ -3050,24 +3042,13 @@
                 "name": "hands",
                 "type": "CONDITIONING",
                 "links": [
-                  114
-                ]
-              },
-              {
-                "localized_name": "negative",
-                "name": "negative",
-                "type": "CONDITIONING",
-                "links": [
-                  115,
-                  116,
-                  117,
-                  118
+                  132
                 ]
               }
             ],
-            "title": "Prompt per pass",
+            "title": "Prompt per pass (positive)",
             "properties": {
-              "Node name for S&R": "MinesPromptPasses"
+              "Node name for S&R": "MinesPromptPositive"
             },
             "widgets_values": [
               "",
@@ -3079,7 +3060,6 @@
               "",
               "",
               "1girl, solo, long hair, silver hair, blue eyes, white sundress, straw hat, standing, looking at viewer, smile, flower field, blue sky, sunlight",
-              "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, lowres",
               1,
               2,
               1
@@ -3096,10 +3076,142 @@
               "style_1": "",
               "style_2": "",
               "prompt": "1girl, solo, long hair, silver hair, blue eyes, white sundress, straw hat, standing, looking at viewer, smile, flower field, blue sky, sunlight",
-              "negative_prompt": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, lowres",
               "hires_style": 1,
               "face_style": 2,
               "hand_style": 1
+            }
+          },
+          {
+            "id": 42,
+            "type": "MinesPromptNegative",
+            "pos": [
+              460,
+              1060
+            ],
+            "size": [
+              380,
+              740
+            ],
+            "flags": {},
+            "order": 35,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 127
+              },
+              {
+                "localized_name": "drop_tags",
+                "name": "drop_tags",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "drop_tags"
+                }
+              },
+              {
+                "localized_name": "drop_first_pass",
+                "name": "drop_first_pass",
+                "type": "BOOLEAN",
+                "link": null,
+                "widget": {
+                  "name": "drop_first_pass"
+                }
+              },
+              {
+                "localized_name": "drop_hires",
+                "name": "drop_hires",
+                "type": "BOOLEAN",
+                "link": null,
+                "widget": {
+                  "name": "drop_hires"
+                }
+              },
+              {
+                "localized_name": "drop_face",
+                "name": "drop_face",
+                "type": "BOOLEAN",
+                "link": null,
+                "widget": {
+                  "name": "drop_face"
+                }
+              },
+              {
+                "localized_name": "drop_hands",
+                "name": "drop_hands",
+                "type": "BOOLEAN",
+                "link": null,
+                "widget": {
+                  "name": "drop_hands"
+                }
+              },
+              {
+                "localized_name": "negative_prompt",
+                "name": "negative_prompt",
+                "type": "STRING",
+                "link": 128,
+                "widget": {
+                  "name": "negative_prompt"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "first pass",
+                "name": "first pass",
+                "type": "CONDITIONING",
+                "links": [
+                  133
+                ]
+              },
+              {
+                "localized_name": "hires",
+                "name": "hires",
+                "type": "CONDITIONING",
+                "links": [
+                  134
+                ]
+              },
+              {
+                "localized_name": "face",
+                "name": "face",
+                "type": "CONDITIONING",
+                "links": [
+                  135
+                ]
+              },
+              {
+                "localized_name": "hands",
+                "name": "hands",
+                "type": "CONDITIONING",
+                "links": [
+                  136
+                ]
+              }
+            ],
+            "title": "Negative prompt per pass",
+            "properties": {
+              "Node name for S&R": "MinesPromptNegative"
+            },
+            "widgets_values": [
+              "",
+              false,
+              false,
+              false,
+              false,
+              "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, lowres"
+            ],
+            "color": "#232",
+            "bgcolor": "#353",
+            "widgets_values_named": {
+              "drop_tags": "",
+              "drop_first_pass": false,
+              "drop_hires": false,
+              "drop_face": false,
+              "drop_hands": false,
+              "negative_prompt": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, lowres"
             }
           }
         ],
@@ -3108,7 +3220,7 @@
             "id": 8,
             "title": "Previews",
             "bounding": [
-              1320,
+              900,
               -740,
               1800,
               620
@@ -3122,8 +3234,8 @@
             "bounding": [
               -20,
               -80,
-              840,
-              1860
+              420,
+              1920
             ],
             "color": "#3f789e",
             "flags": {}
@@ -3132,10 +3244,10 @@
             "id": 3,
             "title": "2 · Prompt",
             "bounding": [
-              860,
+              440,
               -80,
               420,
-              1860
+              1920
             ],
             "color": "#3f789e",
             "flags": {}
@@ -3144,10 +3256,10 @@
             "id": 4,
             "title": "3 · Sampling",
             "bounding": [
-              1320,
+              900,
               -80,
               420,
-              1860
+              1920
             ],
             "color": "#3f789e",
             "flags": {}
@@ -3156,10 +3268,10 @@
             "id": 5,
             "title": "4 · Hires fix",
             "bounding": [
-              1780,
+              1360,
               -80,
               420,
-              1860
+              1920
             ],
             "color": "#3f789e",
             "flags": {}
@@ -3168,10 +3280,10 @@
             "id": 6,
             "title": "5 · Face",
             "bounding": [
-              2240,
+              1820,
               -80,
               420,
-              1860
+              1920
             ],
             "color": "#3f789e",
             "flags": {}
@@ -3180,10 +3292,10 @@
             "id": 7,
             "title": "6 · Hands",
             "bounding": [
-              2700,
+              2280,
               -80,
               420,
-              1860
+              1920
             ],
             "color": "#3f789e",
             "flags": {}
@@ -3599,137 +3711,145 @@
             "type": "FLOAT"
           },
           {
-            "id": 102,
+            "id": 119,
             "origin_id": 27,
             "origin_slot": 0,
-            "target_id": 40,
+            "target_id": 41,
             "target_slot": 0,
             "type": "CLIP"
           },
           {
-            "id": 103,
+            "id": 120,
             "origin_id": -10,
             "origin_slot": 0,
-            "target_id": 40,
+            "target_id": 41,
             "target_slot": 6,
             "type": "STRING"
           },
           {
-            "id": 104,
+            "id": 121,
             "origin_id": -10,
             "origin_slot": 1,
-            "target_id": 40,
+            "target_id": 41,
             "target_slot": 7,
             "type": "STRING"
           },
           {
-            "id": 105,
+            "id": 122,
             "origin_id": -10,
             "origin_slot": 2,
-            "target_id": 40,
+            "target_id": 41,
             "target_slot": 8,
             "type": "STRING"
           },
           {
-            "id": 106,
+            "id": 123,
             "origin_id": -10,
             "origin_slot": 3,
-            "target_id": 40,
+            "target_id": 41,
             "target_slot": 9,
             "type": "STRING"
           },
           {
-            "id": 107,
-            "origin_id": -10,
-            "origin_slot": 4,
-            "target_id": 40,
-            "target_slot": 10,
-            "type": "STRING"
-          },
-          {
-            "id": 108,
+            "id": 124,
             "origin_id": -10,
             "origin_slot": 16,
-            "target_id": 40,
+            "target_id": 41,
+            "target_slot": 10,
+            "type": "INT"
+          },
+          {
+            "id": 125,
+            "origin_id": -10,
+            "origin_slot": 19,
+            "target_id": 41,
             "target_slot": 11,
             "type": "INT"
           },
           {
-            "id": 109,
+            "id": 126,
             "origin_id": -10,
-            "origin_slot": 19,
-            "target_id": 40,
+            "origin_slot": 22,
+            "target_id": 41,
             "target_slot": 12,
             "type": "INT"
           },
           {
-            "id": 110,
-            "origin_id": -10,
-            "origin_slot": 22,
-            "target_id": 40,
-            "target_slot": 13,
-            "type": "INT"
+            "id": 127,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": 42,
+            "target_slot": 0,
+            "type": "CLIP"
           },
           {
-            "id": 111,
-            "origin_id": 40,
+            "id": 128,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 42,
+            "target_slot": 6,
+            "type": "STRING"
+          },
+          {
+            "id": 129,
+            "origin_id": 41,
             "origin_slot": 0,
             "target_id": 14,
             "target_slot": 1,
             "type": "CONDITIONING"
           },
           {
-            "id": 112,
-            "origin_id": 40,
+            "id": 130,
+            "origin_id": 41,
             "origin_slot": 1,
             "target_id": 17,
             "target_slot": 1,
             "type": "CONDITIONING"
           },
           {
-            "id": 113,
-            "origin_id": 40,
+            "id": 131,
+            "origin_id": 41,
             "origin_slot": 2,
             "target_id": 21,
             "target_slot": 4,
             "type": "CONDITIONING"
           },
           {
-            "id": 114,
-            "origin_id": 40,
+            "id": 132,
+            "origin_id": 41,
             "origin_slot": 3,
             "target_id": 25,
             "target_slot": 4,
             "type": "CONDITIONING"
           },
           {
-            "id": 115,
-            "origin_id": 40,
-            "origin_slot": 4,
+            "id": 133,
+            "origin_id": 42,
+            "origin_slot": 0,
             "target_id": 14,
             "target_slot": 2,
             "type": "CONDITIONING"
           },
           {
-            "id": 116,
-            "origin_id": 40,
-            "origin_slot": 4,
+            "id": 134,
+            "origin_id": 42,
+            "origin_slot": 1,
             "target_id": 17,
             "target_slot": 2,
             "type": "CONDITIONING"
           },
           {
-            "id": 117,
-            "origin_id": 40,
-            "origin_slot": 4,
+            "id": 135,
+            "origin_id": 42,
+            "origin_slot": 2,
             "target_id": 21,
             "target_slot": 5,
             "type": "CONDITIONING"
           },
           {
-            "id": 118,
-            "origin_id": 40,
-            "origin_slot": 4,
+            "id": 136,
+            "origin_id": 42,
+            "origin_slot": 3,
             "target_id": 25,
             "target_slot": 5,
             "type": "CONDITIONING"

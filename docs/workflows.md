@@ -39,14 +39,16 @@ Text to image.
 
 ### Dropping tags
 
-The *Prompt per pass* node inside the subgraph can remove tags from the positive prompt for some passes and keep them for others.
+Two nodes inside the subgraph can remove tags for some passes and keep them for others: *Prompt per pass (positive)* for the positive prompt and *Negative prompt per pass* for the negative prompt. Each has its own tag list and switches.
 
-| On the node | Saved value | Notes |
+| On each node | Saved value | Notes |
 |---|---|---|
 | `drop_tags` | empty | Tags separated by commas. Whole tags only; letter case is ignored. |
-| `drop_first_pass`, `drop_hires`, `drop_face`, `drop_hands` | **off** | On = that pass gets the positive prompt without those tags. |
+| `drop_first_pass`, `drop_hires`, `drop_face`, `drop_hands` | **off** | On = that pass gets the prompt without those tags. |
 
-Quality, the styles and the negative prompt are not filtered.
+Quality and the styles are not filtered.
+
+When you run, each pass is encoded on its own, so changing a style or a tag list re-runs only the passes that use it.
 
 ### Settings
 
