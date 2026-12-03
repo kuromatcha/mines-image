@@ -68,7 +68,7 @@ Other detailer values (guide size, detection, steps) are on the *Face detailer* 
 
 ## Mine's Anima LLLite
 
-An image that follows a control image. The control image sets the composition; the prompt sets everything else. The prompt fields and the hires fix and detailer switches are the same as in Mine's Anima.
+An image that follows a control image. The control image sets the composition; the prompt sets everything else. The prompt fields, [tag dropping](#dropping-tags) and the hires fix and detailer switches are the same as in Mine's Anima.
 
 ### Control image
 
