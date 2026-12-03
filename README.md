@@ -6,7 +6,7 @@ ComfyUI image workflows for **Anima** models, plus background removal for anime 
 
 | Workflow | What you get |
 |---|---|
-| **Mine's Anima** | Text to image, with optional hires fix, face detailer and hand detailer |
+| **Mine's Anima** | Text to image, with optional hires fix and face detailer, two LoRA slots and a seed per pass |
 | **Mine's Anima LLLite** | An image that follows a control image (picture, sketch or lineart), with the same hires fix and detailers |
 | **Mine's Anima Inpaint** | Redraws a masked area of a picture. The rest keeps its exact pixels. Paint the mask or load a saved one. |
 | **Mine's Cutout** | A transparent PNG of the character, upscaled 4x |
@@ -23,7 +23,7 @@ Model files are not included.
 
 1. Follow the [setup guide](docs/setup.md): node packs and models.
 2. Drag a file from [`workflows/`](workflows) into ComfyUI.
-3. Pick a **lora** on the settings node (any file you have; strength 0 keeps it off), write the prompt and run. For the first runs, turn hires fix and the detailers off. **Cutout** needs no prompt: load a picture and run.
+3. Pick a **lora** on the settings node (any file you have; strength 0 keeps it off; Mine's Anima has two), write the prompt and run. For the first runs, turn hires fix and the detailers off. **Cutout** needs no prompt: load a picture and run.
 
 ## Docs
 

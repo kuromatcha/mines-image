@@ -70,17 +70,17 @@ The workflow is saved with the DAT2 upscaler and **RMBG-2.0**. Both are non-comm
 
 ### LoRA
 
-A LoRA is optional, but the **lora** field must name a file you have. The workflows are saved with the placeholder `your_lora.safetensors` at strength 0, and ComfyUI refuses to run while the named file is missing, even at **lora strength** 0.
+A LoRA is optional, but the **lora** field must name a file you have (Mine's Anima has two, **lora 1** and **lora 2**, and both need a file). The workflows are saved with the placeholder `your_lora.safetensors` at strength 0, and ComfyUI refuses to run while the named file is missing, even at strength 0.
 
-- With a LoRA: pick it on the settings node and set **lora strength**.
-- Without one: pick any LoRA file you have and leave **lora strength** at 0. If you have no LoRA file at all, open the subgraph and bypass *Load LoRA* (select it, Ctrl+B).
+- With a LoRA: pick it on the settings node and set its strength (**lora strength**, or **strength** under **lora 1** / **lora 2** in Mine's Anima).
+- Without one: pick any LoRA file you have and leave the strength at 0. If you have no LoRA file at all, open the subgraph and bypass *Load LoRA* (select it, Ctrl+B; in Mine's Anima both *Load LoRA 1* and *Load LoRA 2*).
 
 ## 4. First run
 
 1. Start ComfyUI and drag a file from [`workflows/`](../workflows) onto the canvas. No red "missing node" boxes should show. If some do, a node pack from step 2 is missing.
-2. On the settings node, pick a **lora** (see above), and your **model** if it is not the base checkpoint.
+2. On the settings node, pick a **lora** (two in Mine's Anima; see above), and your **model** if it is not the base checkpoint.
 3. **Mine's Anima:** write the prompt, or run the example prompt. **LLLite:** also load a control image. **Inpaint:** load a picture, right-click it → **Open in MaskEditor**, paint the area to redraw and save, or turn on **use saved mask** and pick a mask image on *Saved mask*. **Cutout:** load a picture on *Image* and run; there is no prompt. The image loaders are saved with ComfyUI's own `example.png`.
-4. Turn **hires fix**, **face detailer** and **hand detailer** off for the first runs, then run.
+4. Turn **hires fix** and the detailers off for the first runs, then run.
 5. The picture is saved by the **Result** node. Each stage's picture is kept in the *Previews* group inside the subgraph.
 
 What every setting does: [workflows](workflows.md).

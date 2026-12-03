@@ -19,7 +19,7 @@ Setting names match the settings node. Values in **bold** are what the workflows
 Inside the subgraph (double-click the settings node to open it):
 
 - Sampler **er_sde**, scheduler **simple**, shift **3**.
-- Seeds are random. To keep one, set *Sample* to *fixed* (also *Sample hires* and the detailers).
+- Seeds are random. To keep one, set *Sample* to *fixed* (also *Sample hires* and the detailers). In Mine's Anima the seeds are on the settings node instead.
 - The text encoder, VAE, LLLite file and detectors are picked on the *Load …* nodes.
 - The *Previews* group keeps each stage's picture.
 
@@ -35,7 +35,7 @@ Text to image.
 | style 1, style 2 | Artist tags. Each style is encoded as quality + that style + positive prompt. An empty style is just quality + positive prompt. |
 | positive prompt, negative prompt | |
 
-**style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.
+**style 1** is used by the first pass. The **style** under *hires fix* and the one under *face detailer* pick 1 or 2 for that stage.
 
 ### Dropping tags
 
@@ -54,17 +54,19 @@ When you run, each pass is encoded on its own, so changing a style or a tag list
 
 | Setting | Saved value | Notes |
 |---|---|---|
+| lora 1, lora 2 | **your_lora.safetensors** | Each has its own **strength** (**0** = off). Both apply to every stage. |
 | width, height | **1024 × 1024** | Size of the first pass. |
-| batch size | **1** | Pictures per run. |
-| hires fix | **on** | Upscales the latent by **hires scale** and resamples at **hires denoise** (15 steps). Off is much faster, for testing. |
-| hires scale | **1.5** | |
-| hires denoise | **0.4** | |
+| seed | **0**, random | Seed of the first pass. The button in the field switches between fixed and randomize. |
+| hires fix | **on** | Upscales the latent and resamples it. Off is much faster, for testing. |
+| hires fix: seed | **0**, random | Seed of the hires pass. |
+| hires fix: scale | **1.5** | |
+| hires fix: denoise | **0.4** | Higher = more change. |
 | face detailer | **on** | Redraws faces at 1024. Turn off if the picture has none. |
-| face denoise | **0.4** | Higher = more change. |
-| hand detailer | **off** | Redraws hands at 1024. |
-| hand denoise | **0.2** | Higher = more change. |
+| face detailer: seed | **0**, random | Seed of the face pass. |
+| face detailer: denoise | **0.4** | Higher = more change. |
+| face detailer: cycles | **2** | How many times each face is redrawn. |
 
-Other detailer values (guide size, detection, steps) are on the *Face detailer* and *Hand detailer* nodes inside the subgraph.
+The fields listed under a switch sit right below it on the settings node. Batch size is fixed at 1. The hires fix steps (15) and the other detailer values (guide size, detection, steps) are on the *Sample hires* and *Face detailer* nodes inside the subgraph.
 
 ## Mine's Anima LLLite
 
