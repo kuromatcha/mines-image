@@ -1,8 +1,8 @@
 {
   "id": "2eb76cb7-e89d-4f8d-b769-ce0d7f314295",
   "revision": 0,
-  "last_node_id": 43,
-  "last_link_id": 144,
+  "last_node_id": 47,
+  "last_link_id": 156,
   "nodes": [
     {
       "id": 2,
@@ -18,8 +18,11 @@
       "flags": {
         "pinned": true
       },
-      "order": 2,
+      "order": 0,
       "mode": 0,
+      "properties": {
+        "previewExposures": []
+      },
       "inputs": [
         {
           "label": "quality",
@@ -51,6 +54,7 @@
         {
           "label": "positive prompt",
           "name": "prompt",
+          "shape": 7,
           "type": "STRING",
           "widget": {
             "name": "prompt"
@@ -60,6 +64,7 @@
         {
           "label": "negative prompt",
           "name": "negative_prompt",
+          "shape": 7,
           "type": "STRING",
           "widget": {
             "name": "negative_prompt"
@@ -258,9 +263,6 @@
           ]
         }
       ],
-      "properties": {
-        "previewExposures": []
-      },
       "widgets_values": [
         "masterpiece, best quality, newest",
         "",
@@ -330,8 +332,11 @@
       "flags": {
         "pinned": true
       },
-      "order": 3,
+      "order": 2,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
       "inputs": [
         {
           "localized_name": "images",
@@ -358,14 +363,11 @@
         }
       ],
       "title": "Result",
-      "properties": {
-        "Node name for S&R": "SaveImage"
-      },
       "widgets_values": [
         "anima/txt2img"
       ],
       "widgets_values_named": {
-        "filename_prefix": "ComfyUI"
+        "filename_prefix": "anima/txt2img"
       }
     },
     {
@@ -384,15 +386,15 @@
       },
       "order": 1,
       "mode": 0,
+      "properties": {},
       "inputs": [],
       "outputs": [],
       "title": "Guide",
-      "properties": {},
       "widgets_values": [
-        "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.4: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt per pass (positive)*: type tags in `drop_tags` and switch on the passes that should lose them. *Negative prompt per pass* does the same for the negative prompt, with its own tag list.\n- Changing a style or a tag list re-runs only the passes that use it.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
+        "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.4: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt* encodes both styles and the negative prompt; *Hires style* and *Face style* pick which style each later pass uses. One negative prompt serves every pass.\n- Changing style 2 re-runs only the passes set to style 2.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
       ],
       "widgets_values_named": {
-        "text": "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **hires style**, **face style** and **hand style** pick 1 or 2 for the later stages.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora** / **lora strength**: 0 = off. It applies to every stage.\n- **width** / **height**: size of the first pass. **batch size**: pictures per run.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **hires scale** (1.5) and resamples at **hires denoise** (0.4). Off = much faster, for testing.\n- **face detailer** / **hand detailer**: redraw faces and hands. **face denoise** 0.4, **hand denoise** 0.2: higher = more change. Off if none are in the picture.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer, after hand detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt per pass (positive)*: type tags in `drop_tags` and switch on the passes that should lose them. *Negative prompt per pass* does the same for the negative prompt, with its own tag list.\n- Changing a style or a tag list re-runs only the passes that use it.\n- er_sde / simple · shift 3\n- Seeds: random. To keep one: *Sample* → fixed (also *Sample hires* and the detailers).\n- Detailer settings (guide size, detection, steps): the *Face detailer* / *Hand detailer* nodes.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and detailers off until the composition and colors are right.\n2. Fix the seed in *Sample*, turn hires fix and the detailers on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
+        "text": "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.4: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt* encodes both styles and the negative prompt; *Hires style* and *Face style* pick which style each later pass uses. One negative prompt serves every pass.\n- Changing style 2 re-runs only the passes set to style 2.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -416,8 +418,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 8,
-          "lastNodeId": 43,
-          "lastLinkId": 144,
+          "lastNodeId": 47,
+          "lastLinkId": 156,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -426,16 +428,16 @@
         "inputNode": {
           "id": -10,
           "bounding": [
-            -220,
+            -140,
             0,
             140.54296875,
-            548
+            508
           ]
         },
         "outputNode": {
           "id": -20,
           "bounding": [
-            2300,
+            2220,
             0,
             128,
             68
@@ -449,7 +451,11 @@
             "linkIds": [
               120
             ],
-            "label": "quality"
+            "label": "quality",
+            "pos": [
+              0.5429728795008089,
+              52.99999975222995
+            ]
           },
           {
             "id": "1e2adb4e-027f-5a33-b956-d3ba23da59ab",
@@ -458,7 +464,11 @@
             "linkIds": [
               121
             ],
-            "label": "style 1"
+            "label": "style 1",
+            "pos": [
+              0.5429728795008089,
+              119.0000046250409
+            ]
           },
           {
             "id": "9ada2c22-0cc0-5211-9be5-93381188a6cf",
@@ -467,7 +477,11 @@
             "linkIds": [
               122
             ],
-            "label": "style 2"
+            "label": "style 2",
+            "pos": [
+              0.5429728795008089,
+              184.99999969028744
+            ]
           },
           {
             "id": "ae0eeb4f-f39f-5897-9317-889e476cab3e",
@@ -476,7 +490,11 @@
             "linkIds": [
               123
             ],
-            "label": "positive prompt"
+            "label": "positive prompt",
+            "pos": [
+              0.5429728795008089,
+              251.00000456309837
+            ]
           },
           {
             "id": "d8ee5f02-a6fc-532a-a97a-ff8fb5dce81d",
@@ -485,7 +503,11 @@
             "linkIds": [
               128
             ],
-            "label": "negative prompt"
+            "label": "negative prompt",
+            "pos": [
+              0.5429728795008089,
+              317.00000943590936
+            ]
           },
           {
             "id": "3c0fa597-da77-5a61-bfab-a49520df07d9",
@@ -494,7 +516,11 @@
             "linkIds": [
               63
             ],
-            "label": "model"
+            "label": "model",
+            "pos": [
+              0.5429728795008089,
+              364.0000158779306
+            ]
           },
           {
             "id": "51c802c1-36f9-59bb-b36d-20a02229b15a",
@@ -503,7 +529,11 @@
             "linkIds": [
               64
             ],
-            "label": "lora 1"
+            "label": "lora 1",
+            "pos": [
+              0.5429728795008089,
+              392.0000238891622
+            ]
           },
           {
             "id": "7633182f-26f2-5521-9ac6-785667f569d6",
@@ -512,7 +542,11 @@
             "linkIds": [
               65
             ],
-            "label": "strength"
+            "label": "strength",
+            "pos": [
+              0.5429728795008089,
+              420.00003190039376
+            ]
           },
           {
             "id": "94acd2bf-4c59-40f2-a483-c29ef1b46af9",
@@ -521,7 +555,11 @@
             "linkIds": [
               139
             ],
-            "label": "lora 2"
+            "label": "lora 2",
+            "pos": [
+              0.5429728795008089,
+              448.0000202964965
+            ]
           },
           {
             "id": "844b13f6-a1f9-4eaa-969a-f9d23db61771",
@@ -530,7 +568,11 @@
             "linkIds": [
               140
             ],
-            "label": "strength"
+            "label": "strength",
+            "pos": [
+              0.5429728795008089,
+              476.00002830772803
+            ]
           },
           {
             "id": "98c2e8c7-5fff-53a5-8dd5-2c77ca18d6ca",
@@ -539,7 +581,11 @@
             "linkIds": [
               97
             ],
-            "label": "width"
+            "label": "width",
+            "pos": [
+              0.5429728795008089,
+              504.00001670383074
+            ]
           },
           {
             "id": "e997eaaf-f29e-54ea-b2b3-2b88bf83c30d",
@@ -548,7 +594,11 @@
             "linkIds": [
               98
             ],
-            "label": "height"
+            "label": "height",
+            "pos": [
+              0.5429728795008089,
+              532.0000050999334
+            ]
           },
           {
             "id": "80887255-dc22-498b-a560-3bfd13296f35",
@@ -557,7 +607,11 @@
             "linkIds": [
               141
             ],
-            "label": "seed"
+            "label": "seed",
+            "pos": [
+              0.5429728795008089,
+              560.000013111165
+            ]
           },
           {
             "id": "54bea9a3-d1e8-5cf6-9dbd-1bd263e621d5",
@@ -566,7 +620,11 @@
             "linkIds": [
               70
             ],
-            "label": "steps"
+            "label": "steps",
+            "pos": [
+              0.5429728795008089,
+              588.0000211223967
+            ]
           },
           {
             "id": "a8dd196a-027a-59b5-8c05-200601b1b2fc",
@@ -576,7 +634,11 @@
               71,
               72
             ],
-            "label": "cfg"
+            "label": "cfg",
+            "pos": [
+              0.5429728795008089,
+              615.9999899033704
+            ]
           },
           {
             "id": "07fc4312-016e-5261-b035-97d2e3a9d411",
@@ -585,7 +647,11 @@
             "linkIds": [
               73
             ],
-            "label": "hires fix"
+            "label": "hires fix",
+            "pos": [
+              0.5429728795008089,
+              644.0000371448598
+            ]
           },
           {
             "id": "0e3e664e-234c-4d94-9b07-5cc49173322a",
@@ -594,7 +660,11 @@
             "linkIds": [
               142
             ],
-            "label": "seed"
+            "label": "seed",
+            "pos": [
+              0.5429728795008089,
+              672.0000059258336
+            ]
           },
           {
             "id": "6cea64c8-2454-58dd-9a82-b8760b9e0ab0",
@@ -603,7 +673,11 @@
             "linkIds": [
               74
             ],
-            "label": "scale"
+            "label": "scale",
+            "pos": [
+              0.5429728795008089,
+              699.9999747068075
+            ]
           },
           {
             "id": "00f76bd3-5c0f-5204-a6c2-0b3c5b9c0f4d",
@@ -612,7 +686,11 @@
             "linkIds": [
               75
             ],
-            "label": "denoise"
+            "label": "denoise",
+            "pos": [
+              0.5429728795008089,
+              727.9999827180391
+            ]
           },
           {
             "id": "4cdea5c3-15d3-5d0b-81f3-11349e3be4e1",
@@ -621,7 +699,11 @@
             "linkIds": [
               124
             ],
-            "label": "style"
+            "label": "style",
+            "pos": [
+              0.5429728795008089,
+              755.9999907292706
+            ]
           },
           {
             "id": "70b356ef-2613-5a86-9887-8c273c68482f",
@@ -630,7 +712,11 @@
             "linkIds": [
               77
             ],
-            "label": "face detailer"
+            "label": "face detailer",
+            "pos": [
+              0.5429728795008089,
+              783.9999987405022
+            ]
           },
           {
             "id": "4bd37a00-ea2b-4c16-9040-94f817dbe1d9",
@@ -639,7 +725,11 @@
             "linkIds": [
               143
             ],
-            "label": "seed"
+            "label": "seed",
+            "pos": [
+              0.5429728795008089,
+              812.0000067517337
+            ]
           },
           {
             "id": "3c74f0f0-905c-5953-9850-af72a47d6791",
@@ -648,7 +738,11 @@
             "linkIds": [
               100
             ],
-            "label": "denoise"
+            "label": "denoise",
+            "pos": [
+              0.5429728795008089,
+              839.9999755327076
+            ]
           },
           {
             "id": "d6d95818-27d4-5032-9763-c5f5d552b0e1",
@@ -657,7 +751,11 @@
             "linkIds": [
               125
             ],
-            "label": "style"
+            "label": "style",
+            "pos": [
+              0.5429728795008089,
+              868.000022774197
+            ]
           },
           {
             "id": "007c902e-e610-4904-9bf8-964a0cd55e23",
@@ -666,7 +764,11 @@
             "linkIds": [
               144
             ],
-            "label": "cycles"
+            "label": "cycles",
+            "pos": [
+              0.5429728795008089,
+              895.9999915551708
+            ]
           }
         ],
         "outputs": [
@@ -678,7 +780,11 @@
               137
             ],
             "localized_name": "result",
-            "label": "result"
+            "label": "result",
+            "pos": [
+              2220,
+              30.000001225945567
+            ]
           }
         ],
         "widgets": [],
@@ -687,16 +793,21 @@
             "id": 9,
             "type": "UNETLoader",
             "pos": [
-              0,
+              80,
               0
             ],
             "size": [
               380,
-              160
+              100
             ],
-            "flags": {},
-            "order": 9,
+            "flags": {
+              "pinned": true
+            },
+            "order": 5,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
             "inputs": [
               {
                 "localized_name": "unet_name",
@@ -728,9 +839,6 @@
               }
             ],
             "title": "Load Anima model",
-            "properties": {
-              "Node name for S&R": "UNETLoader"
-            },
             "widgets_values": [
               "anima-base-v1.0.safetensors",
               "default"
@@ -746,16 +854,21 @@
             "id": 10,
             "type": "VAELoader",
             "pos": [
-              0,
-              880
+              80,
+              340
             ],
             "size": [
               380,
-              160
+              80
             ],
-            "flags": {},
+            "flags": {
+              "pinned": true
+            },
             "order": 0,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
             "inputs": [
               {
                 "localized_name": "vae_name",
@@ -774,14 +887,11 @@
                 "type": "VAE",
                 "links": [
                   34,
-                  39,
-                  44
+                  44,
+                  155
                 ]
               }
             ],
-            "properties": {
-              "Node name for S&R": "VAELoader"
-            },
             "widgets_values": [
               "qwen_image_vae.safetensors"
             ],
@@ -793,16 +903,21 @@
             "id": 12,
             "type": "LoraLoaderModelOnly",
             "pos": [
-              0,
-              220
+              80,
+              480
             ],
             "size": [
               380,
-              160
+              100
             ],
-            "flags": {},
-            "order": 10,
+            "flags": {
+              "pinned": true
+            },
+            "order": 6,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
             "inputs": [
               {
                 "localized_name": "model",
@@ -840,9 +955,6 @@
               }
             ],
             "title": "Load LoRA 1",
-            "properties": {
-              "Node name for S&R": "LoraLoaderModelOnly"
-            },
             "widgets_values": [
               "your_lora.safetensors",
               0
@@ -856,16 +968,21 @@
             "id": 6,
             "type": "ModelSamplingAuraFlow",
             "pos": [
-              0,
-              660
+              80,
+              800
             ],
             "size": [
               380,
-              160
+              100
             ],
-            "flags": {},
-            "order": 6,
+            "flags": {
+              "pinned": true
+            },
+            "order": 4,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "ModelSamplingAuraFlow"
+            },
             "inputs": [
               {
                 "localized_name": "model",
@@ -906,9 +1023,6 @@
               }
             ],
             "title": "Set shift",
-            "properties": {
-              "Node name for S&R": "ModelSamplingAuraFlow"
-            },
             "widgets_values": [
               3,
               "flow"
@@ -922,16 +1036,21 @@
             "id": 27,
             "type": "CLIPLoader",
             "pos": [
-              0,
-              1100
+              80,
+              160
             ],
             "size": [
               380,
-              160
+              120
             ],
-            "flags": {},
-            "order": 2,
+            "flags": {
+              "pinned": true
+            },
+            "order": 1,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
             "inputs": [
               {
                 "localized_name": "clip_name",
@@ -969,15 +1088,11 @@
                 "type": "CLIP",
                 "links": [
                   15,
-                  119,
-                  127
+                  119
                 ]
               }
             ],
             "title": "Load text encoder",
-            "properties": {
-              "Node name for S&R": "CLIPLoader"
-            },
             "widgets_values": [
               "qwen_3_06b_base.safetensors",
               "stable_diffusion",
@@ -993,16 +1108,21 @@
             "id": 13,
             "type": "EmptyLatentImage",
             "pos": [
-              920,
-              0
+              80,
+              960
             ],
             "size": [
               380,
-              160
+              120
             ],
-            "flags": {},
-            "order": 11,
+            "flags": {
+              "pinned": true
+            },
+            "order": 7,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
             "inputs": [
               {
                 "localized_name": "width",
@@ -1043,9 +1163,6 @@
               }
             ],
             "title": "Empty latent of that size",
-            "properties": {
-              "Node name for S&R": "EmptyLatentImage"
-            },
             "widgets_values": [
               1024,
               1024,
@@ -1062,39 +1179,26 @@
             "type": "KSampler",
             "pos": [
               920,
-              220
+              0
             ],
             "size": [
               380,
-              620
+              820
             ],
-            "flags": {},
-            "order": 12,
+            "flags": {
+              "pinned": true
+            },
+            "order": 8,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
             "inputs": [
               {
                 "localized_name": "model",
                 "name": "model",
                 "type": "MODEL",
                 "link": 96
-              },
-              {
-                "localized_name": "positive",
-                "name": "positive",
-                "type": "CONDITIONING",
-                "link": 129
-              },
-              {
-                "localized_name": "negative",
-                "name": "negative",
-                "type": "CONDITIONING",
-                "link": 133
-              },
-              {
-                "localized_name": "latent_image",
-                "name": "latent_image",
-                "type": "LATENT",
-                "link": 32
               },
               {
                 "localized_name": "seed",
@@ -1142,6 +1246,24 @@
                 "link": null
               },
               {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 129
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 133
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 32
+              },
+              {
                 "localized_name": "denoise",
                 "name": "denoise",
                 "type": "FLOAT",
@@ -1163,9 +1285,6 @@
               }
             ],
             "title": "Sample",
-            "properties": {
-              "Node name for S&R": "KSampler"
-            },
             "widgets_values": [
               0,
               "randomize",
@@ -1192,15 +1311,20 @@
             "type": "VAEDecode",
             "pos": [
               920,
-              900
+              880
             ],
             "size": [
               380,
-              100
+              60
             ],
-            "flags": {},
-            "order": 13,
+            "flags": {
+              "pinned": true
+            },
+            "order": 9,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
             "inputs": [
               {
                 "localized_name": "samples",
@@ -1226,25 +1350,27 @@
                 ]
               }
             ],
-            "title": "Decode",
-            "properties": {
-              "Node name for S&R": "VAEDecode"
-            }
+            "title": "Decode"
           },
           {
             "id": 16,
             "type": "SesquiLatentUpscale",
             "pos": [
-              1380,
-              0
+              1340,
+              1000
             ],
             "size": [
               380,
-              160
+              120
             ],
-            "flags": {},
-            "order": 14,
+            "flags": {
+              "pinned": true
+            },
+            "order": 10,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "SesquiLatentUpscale"
+            },
             "inputs": [
               {
                 "localized_name": "latent",
@@ -1286,14 +1412,11 @@
                 "name": "LATENT",
                 "type": "LATENT",
                 "links": [
-                  37
+                  149
                 ]
               }
             ],
             "title": "Upscale latent",
-            "properties": {
-              "Node name for S&R": "SesquiLatentUpscale"
-            },
             "widgets_values": [
               "Wan 2.1",
               1.5,
@@ -1309,40 +1432,27 @@
             "id": 17,
             "type": "KSampler",
             "pos": [
-              1380,
-              220
+              1340,
+              0
             ],
             "size": [
               380,
-              620
+              820
             ],
-            "flags": {},
-            "order": 15,
+            "flags": {
+              "pinned": true
+            },
+            "order": 11,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
             "inputs": [
               {
                 "localized_name": "model",
                 "name": "model",
                 "type": "MODEL",
                 "link": 36
-              },
-              {
-                "localized_name": "positive",
-                "name": "positive",
-                "type": "CONDITIONING",
-                "link": 130
-              },
-              {
-                "localized_name": "negative",
-                "name": "negative",
-                "type": "CONDITIONING",
-                "link": 134
-              },
-              {
-                "localized_name": "latent_image",
-                "name": "latent_image",
-                "type": "LATENT",
-                "link": 37
               },
               {
                 "localized_name": "seed",
@@ -1390,6 +1500,24 @@
                 "link": null
               },
               {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 130
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 134
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 149
+              },
+              {
                 "localized_name": "denoise",
                 "name": "denoise",
                 "type": "FLOAT",
@@ -1405,14 +1533,11 @@
                 "name": "LATENT",
                 "type": "LATENT",
                 "links": [
-                  38
+                  154
                 ]
               }
             ],
             "title": "Sample hires",
-            "properties": {
-              "Node name for S&R": "KSampler"
-            },
             "widgets_values": [
               0,
               "randomize",
@@ -1435,111 +1560,34 @@
             "bgcolor": "#653"
           },
           {
-            "id": 18,
-            "type": "VAEDecodeTiled",
-            "pos": [
-              1380,
-              900
-            ],
-            "size": [
-              380,
-              200
-            ],
-            "flags": {},
-            "order": 16,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "samples",
-                "name": "samples",
-                "type": "LATENT",
-                "link": 38
-              },
-              {
-                "localized_name": "vae",
-                "name": "vae",
-                "type": "VAE",
-                "link": 39
-              },
-              {
-                "localized_name": "tile_size",
-                "name": "tile_size",
-                "type": "INT",
-                "widget": {
-                  "name": "tile_size"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "overlap",
-                "name": "overlap",
-                "type": "INT",
-                "widget": {
-                  "name": "overlap"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "temporal_size",
-                "name": "temporal_size",
-                "type": "INT",
-                "widget": {
-                  "name": "temporal_size"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "temporal_overlap",
-                "name": "temporal_overlap",
-                "type": "INT",
-                "widget": {
-                  "name": "temporal_overlap"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "IMAGE",
-                "name": "IMAGE",
-                "type": "IMAGE",
-                "links": [
-                  41
-                ]
-              }
-            ],
-            "title": "Decode hires (tiled)",
-            "properties": {
-              "Node name for S&R": "VAEDecodeTiled"
-            },
-            "widgets_values": [
-              512,
-              128,
-              64,
-              8
-            ],
-            "widgets_values_named": {
-              "tile_size": 512,
-              "overlap": 128,
-              "temporal_size": 64,
-              "temporal_overlap": 8
-            }
-          },
-          {
             "id": 19,
             "type": "ComfySwitchNode",
             "pos": [
-              1380,
-              1660
+              80,
+              1140
             ],
             "size": [
               380,
-              140
+              80
             ],
-            "flags": {},
-            "order": 17,
+            "flags": {
+              "pinned": true
+            },
+            "order": 12,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
             "inputs": [
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 73
+              },
               {
                 "localized_name": "on_false",
                 "name": "on_false",
@@ -1552,16 +1600,7 @@
                 "name": "on_true",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 41
-              },
-              {
-                "localized_name": "switch",
-                "name": "switch",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "switch"
-                },
-                "link": 73
+                "link": 156
               }
             ],
             "outputs": [
@@ -1577,9 +1616,6 @@
               }
             ],
             "title": "Switch: hires fix",
-            "properties": {
-              "Node name for S&R": "ComfySwitchNode"
-            },
             "widgets_values": [
               true
             ],
@@ -1591,16 +1627,21 @@
             "id": 20,
             "type": "UltralyticsDetectorProvider",
             "pos": [
-              1840,
+              1760,
               0
             ],
             "size": [
               380,
-              160
+              100
             ],
-            "flags": {},
-            "order": 3,
+            "flags": {
+              "pinned": true
+            },
+            "order": 2,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "UltralyticsDetectorProvider"
+            },
             "inputs": [
               {
                 "localized_name": "model_name",
@@ -1631,9 +1672,6 @@
               }
             ],
             "title": "Load face detector",
-            "properties": {
-              "Node name for S&R": "UltralyticsDetectorProvider"
-            },
             "widgets_values": [
               "segm/Anzhc Face seg 640 v4 y11n.pt"
             ],
@@ -1645,16 +1683,21 @@
             "id": 21,
             "type": "FaceDetailer",
             "pos": [
-              1840,
-              220
+              1760,
+              320
             ],
             "size": [
               380,
-              1380
+              1080
             ],
-            "flags": {},
-            "order": 18,
+            "flags": {
+              "pinned": true
+            },
+            "order": 13,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "FaceDetailer"
+            },
             "inputs": [
               {
                 "localized_name": "image",
@@ -1679,52 +1722,6 @@
                 "name": "vae",
                 "type": "VAE",
                 "link": 44
-              },
-              {
-                "localized_name": "positive",
-                "name": "positive",
-                "type": "CONDITIONING",
-                "link": 131
-              },
-              {
-                "localized_name": "negative",
-                "name": "negative",
-                "type": "CONDITIONING",
-                "link": 135
-              },
-              {
-                "localized_name": "bbox_detector",
-                "name": "bbox_detector",
-                "type": "BBOX_DETECTOR",
-                "link": 45
-              },
-              {
-                "localized_name": "sam_model_opt",
-                "name": "sam_model_opt",
-                "shape": 7,
-                "type": "SAM_MODEL",
-                "link": null
-              },
-              {
-                "localized_name": "segm_detector_opt",
-                "name": "segm_detector_opt",
-                "shape": 7,
-                "type": "SEGM_DETECTOR",
-                "link": 46
-              },
-              {
-                "localized_name": "detailer_hook",
-                "name": "detailer_hook",
-                "shape": 7,
-                "type": "DETAILER_HOOK",
-                "link": null
-              },
-              {
-                "localized_name": "scheduler_func_opt",
-                "name": "scheduler_func_opt",
-                "shape": 7,
-                "type": "SCHEDULER_FUNC",
-                "link": null
               },
               {
                 "localized_name": "guide_size",
@@ -1797,6 +1794,18 @@
                   "name": "scheduler"
                 },
                 "link": null
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 131
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 135
               },
               {
                 "localized_name": "denoise",
@@ -1925,6 +1934,12 @@
                 "link": null
               },
               {
+                "localized_name": "bbox_detector",
+                "name": "bbox_detector",
+                "type": "BBOX_DETECTOR",
+                "link": 45
+              },
+              {
                 "localized_name": "wildcard",
                 "name": "wildcard",
                 "type": "STRING",
@@ -1941,6 +1956,27 @@
                   "name": "cycle"
                 },
                 "link": 144
+              },
+              {
+                "localized_name": "sam_model_opt",
+                "name": "sam_model_opt",
+                "shape": 7,
+                "type": "SAM_MODEL",
+                "link": null
+              },
+              {
+                "localized_name": "segm_detector_opt",
+                "name": "segm_detector_opt",
+                "shape": 7,
+                "type": "SEGM_DETECTOR",
+                "link": 46
+              },
+              {
+                "localized_name": "detailer_hook",
+                "name": "detailer_hook",
+                "shape": 7,
+                "type": "DETAILER_HOOK",
+                "link": null
               },
               {
                 "localized_name": "inpaint_model",
@@ -1960,6 +1996,13 @@
                 "widget": {
                   "name": "noise_mask_feather"
                 },
+                "link": null
+              },
+              {
+                "localized_name": "scheduler_func_opt",
+                "name": "scheduler_func_opt",
+                "shape": 7,
+                "type": "SCHEDULER_FUNC",
                 "link": null
               },
               {
@@ -2027,9 +2070,6 @@
               }
             ],
             "title": "Face detailer",
-            "properties": {
-              "Node name for S&R": "FaceDetailer"
-            },
             "widgets_values": [
               512,
               true,
@@ -2062,31 +2102,31 @@
               false
             ],
             "widgets_values_named": {
-              "guide_size": 1024,
+              "guide_size": 512,
               "guide_size_for": true,
               "max_size": 1024,
               "seed": 0,
               "control_after_generate": "randomize",
-              "steps": 10,
+              "steps": 15,
               "cfg": 4,
               "sampler_name": "er_sde",
               "scheduler": "simple",
-              "denoise": 0.3,
-              "feather": 10,
-              "noise_mask": true,
+              "denoise": 0.4,
+              "feather": 5,
+              "noise_mask": false,
               "force_inpaint": true,
               "bbox_threshold": 0.5,
               "bbox_dilation": 0,
               "bbox_crop_factor": 3,
               "sam_detection_hint": "center-1",
               "sam_dilation": 0,
-              "sam_threshold": 0.9,
+              "sam_threshold": 0.93,
               "sam_bbox_expansion": 0,
               "sam_mask_hint_threshold": 0.7,
               "sam_mask_hint_use_negative": "False",
               "drop_size": 10,
               "wildcard": "",
-              "cycle": 2,
+              "cycle": 1,
               "inpaint_model": false,
               "noise_mask_feather": 20,
               "tiled_encode": false,
@@ -2097,17 +2137,31 @@
             "id": 22,
             "type": "ComfySwitchNode",
             "pos": [
-              1840,
-              1660
+              80,
+              1280
             ],
             "size": [
               380,
-              140
+              100
             ],
-            "flags": {},
-            "order": 19,
+            "flags": {
+              "pinned": true
+            },
+            "order": 14,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
             "inputs": [
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 77
+              },
               {
                 "localized_name": "on_false",
                 "name": "on_false",
@@ -2121,15 +2175,6 @@
                 "shape": 7,
                 "type": "IMAGE",
                 "link": 48
-              },
-              {
-                "localized_name": "switch",
-                "name": "switch",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "switch"
-                },
-                "link": 77
               }
             ],
             "outputs": [
@@ -2144,9 +2189,6 @@
               }
             ],
             "title": "Switch: face detailer",
-            "properties": {
-              "Node name for S&R": "ComfySwitchNode"
-            },
             "widgets_values": [
               true
             ],
@@ -2158,16 +2200,21 @@
             "id": 24,
             "type": "SAMLoader",
             "pos": [
-              0,
-              1320
+              1760,
+              160
             ],
             "size": [
               380,
-              160
+              100
             ],
-            "flags": {},
-            "order": 5,
+            "flags": {
+              "pinned": true
+            },
+            "order": 3,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "SAMLoader"
+            },
             "inputs": [
               {
                 "localized_name": "model_name",
@@ -2197,9 +2244,6 @@
               }
             ],
             "title": "Load SAM",
-            "properties": {
-              "Node name for S&R": "SAMLoader"
-            },
             "widgets_values": [
               "sam_vit_b_01ec64.pth",
               "Prefer GPU"
@@ -2214,15 +2258,20 @@
             "type": "PreviewImage",
             "pos": [
               920,
-              -660
+              -740
             ],
             "size": [
               380,
-              520
+              610
             ],
-            "flags": {},
-            "order": 30,
+            "flags": {
+              "pinned": true
+            },
+            "order": 15,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "PreviewImage"
+            },
             "inputs": [
               {
                 "localized_name": "images",
@@ -2239,25 +2288,27 @@
                 "links": null
               }
             ],
-            "title": "Preview: first pass",
-            "properties": {
-              "Node name for S&R": "PreviewImage"
-            }
+            "title": "Preview: first pass"
           },
           {
             "id": 37,
             "type": "PreviewImage",
             "pos": [
-              1380,
-              -660
+              1340,
+              -740
             ],
             "size": [
               380,
-              520
+              610
             ],
-            "flags": {},
-            "order": 31,
+            "flags": {
+              "pinned": true
+            },
+            "order": 16,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "PreviewImage"
+            },
             "inputs": [
               {
                 "localized_name": "images",
@@ -2274,25 +2325,27 @@
                 "links": null
               }
             ],
-            "title": "Preview: after hires fix",
-            "properties": {
-              "Node name for S&R": "PreviewImage"
-            }
+            "title": "Preview: after hires fix"
           },
           {
             "id": 38,
             "type": "PreviewImage",
             "pos": [
-              1840,
-              -660
+              1760,
+              -740
             ],
             "size": [
               380,
-              520
+              610
             ],
-            "flags": {},
-            "order": 32,
+            "flags": {
+              "pinned": true
+            },
+            "order": 17,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "PreviewImage"
+            },
             "inputs": [
               {
                 "localized_name": "images",
@@ -2309,353 +2362,27 @@
                 "links": null
               }
             ],
-            "title": "Preview: after face detailer",
-            "properties": {
-              "Node name for S&R": "PreviewImage"
-            }
-          },
-          {
-            "id": 41,
-            "type": "MinesPromptPositive",
-            "pos": [
-              460,
-              0
-            ],
-            "size": [
-              380,
-              1000
-            ],
-            "flags": {},
-            "order": 34,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "clip",
-                "name": "clip",
-                "type": "CLIP",
-                "link": 119
-              },
-              {
-                "localized_name": "drop_tags",
-                "name": "drop_tags",
-                "type": "STRING",
-                "link": null,
-                "widget": {
-                  "name": "drop_tags"
-                }
-              },
-              {
-                "localized_name": "drop_first_pass",
-                "name": "drop_first_pass",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_first_pass"
-                }
-              },
-              {
-                "localized_name": "drop_hires",
-                "name": "drop_hires",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_hires"
-                }
-              },
-              {
-                "localized_name": "drop_face",
-                "name": "drop_face",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_face"
-                }
-              },
-              {
-                "localized_name": "drop_hands",
-                "name": "drop_hands",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_hands"
-                }
-              },
-              {
-                "localized_name": "quality",
-                "name": "quality",
-                "type": "STRING",
-                "link": 120,
-                "widget": {
-                  "name": "quality"
-                }
-              },
-              {
-                "localized_name": "style_1",
-                "name": "style_1",
-                "type": "STRING",
-                "link": 121,
-                "widget": {
-                  "name": "style_1"
-                }
-              },
-              {
-                "localized_name": "style_2",
-                "name": "style_2",
-                "type": "STRING",
-                "link": 122,
-                "widget": {
-                  "name": "style_2"
-                }
-              },
-              {
-                "localized_name": "prompt",
-                "name": "prompt",
-                "type": "STRING",
-                "link": 123,
-                "widget": {
-                  "name": "prompt"
-                }
-              },
-              {
-                "localized_name": "hires_style",
-                "name": "hires_style",
-                "type": "INT",
-                "link": 124,
-                "widget": {
-                  "name": "hires_style"
-                }
-              },
-              {
-                "localized_name": "face_style",
-                "name": "face_style",
-                "type": "INT",
-                "link": 125,
-                "widget": {
-                  "name": "face_style"
-                }
-              },
-              {
-                "localized_name": "hand_style",
-                "name": "hand_style",
-                "type": "INT",
-                "link": null,
-                "widget": {
-                  "name": "hand_style"
-                }
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "first pass",
-                "name": "first pass",
-                "type": "CONDITIONING",
-                "links": [
-                  129
-                ]
-              },
-              {
-                "localized_name": "hires",
-                "name": "hires",
-                "type": "CONDITIONING",
-                "links": [
-                  130
-                ]
-              },
-              {
-                "localized_name": "face",
-                "name": "face",
-                "type": "CONDITIONING",
-                "links": [
-                  131
-                ]
-              },
-              {
-                "localized_name": "hands",
-                "name": "hands",
-                "type": "CONDITIONING",
-                "links": []
-              }
-            ],
-            "title": "Prompt per pass (positive)",
-            "properties": {
-              "Node name for S&R": "MinesPromptPositive"
-            },
-            "widgets_values": [
-              "",
-              false,
-              false,
-              false,
-              false,
-              "masterpiece, best quality, newest",
-              "",
-              "",
-              "1girl, solo, long hair, silver hair, blue eyes, white sundress, straw hat, standing, looking at viewer, smile, flower field, blue sky, sunlight",
-              1,
-              2,
-              1
-            ],
-            "color": "#232",
-            "bgcolor": "#353",
-            "widgets_values_named": {
-              "drop_tags": "",
-              "drop_first_pass": false,
-              "drop_hires": false,
-              "drop_face": false,
-              "drop_hands": false,
-              "quality": "masterpiece, best quality, newest",
-              "style_1": "",
-              "style_2": "",
-              "prompt": "1girl, solo, long hair, silver hair, blue eyes, white sundress, straw hat, standing, looking at viewer, smile, flower field, blue sky, sunlight",
-              "hires_style": 1,
-              "face_style": 2,
-              "hand_style": 1
-            }
-          },
-          {
-            "id": 42,
-            "type": "MinesPromptNegative",
-            "pos": [
-              460,
-              1060
-            ],
-            "size": [
-              380,
-              740
-            ],
-            "flags": {},
-            "order": 35,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "clip",
-                "name": "clip",
-                "type": "CLIP",
-                "link": 127
-              },
-              {
-                "localized_name": "drop_tags",
-                "name": "drop_tags",
-                "type": "STRING",
-                "link": null,
-                "widget": {
-                  "name": "drop_tags"
-                }
-              },
-              {
-                "localized_name": "drop_first_pass",
-                "name": "drop_first_pass",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_first_pass"
-                }
-              },
-              {
-                "localized_name": "drop_hires",
-                "name": "drop_hires",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_hires"
-                }
-              },
-              {
-                "localized_name": "drop_face",
-                "name": "drop_face",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_face"
-                }
-              },
-              {
-                "localized_name": "drop_hands",
-                "name": "drop_hands",
-                "type": "BOOLEAN",
-                "link": null,
-                "widget": {
-                  "name": "drop_hands"
-                }
-              },
-              {
-                "localized_name": "negative_prompt",
-                "name": "negative_prompt",
-                "type": "STRING",
-                "link": 128,
-                "widget": {
-                  "name": "negative_prompt"
-                }
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "first pass",
-                "name": "first pass",
-                "type": "CONDITIONING",
-                "links": [
-                  133
-                ]
-              },
-              {
-                "localized_name": "hires",
-                "name": "hires",
-                "type": "CONDITIONING",
-                "links": [
-                  134
-                ]
-              },
-              {
-                "localized_name": "face",
-                "name": "face",
-                "type": "CONDITIONING",
-                "links": [
-                  135
-                ]
-              },
-              {
-                "localized_name": "hands",
-                "name": "hands",
-                "type": "CONDITIONING",
-                "links": []
-              }
-            ],
-            "title": "Negative prompt per pass",
-            "properties": {
-              "Node name for S&R": "MinesPromptNegative"
-            },
-            "widgets_values": [
-              "",
-              false,
-              false,
-              false,
-              false,
-              "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, lowres"
-            ],
-            "color": "#232",
-            "bgcolor": "#353",
-            "widgets_values_named": {
-              "drop_tags": "",
-              "drop_first_pass": false,
-              "drop_hires": false,
-              "drop_face": false,
-              "drop_hands": false,
-              "negative_prompt": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, lowres"
-            }
+            "title": "Preview: after face detailer"
           },
           {
             "id": 43,
             "type": "LoraLoaderModelOnly",
             "pos": [
-              0,
-              440
+              80,
+              640
             ],
             "size": [
               380,
-              160
+              100
             ],
-            "flags": {},
-            "order": 11,
+            "flags": {
+              "pinned": true
+            },
+            "order": 18,
             "mode": 0,
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
             "inputs": [
               {
                 "localized_name": "model",
@@ -2693,9 +2420,6 @@
               }
             ],
             "title": "Load LoRA 2",
-            "properties": {
-              "Node name for S&R": "LoraLoaderModelOnly"
-            },
             "widgets_values": [
               "your_lora.safetensors",
               0
@@ -2704,6 +2428,341 @@
               "lora_name": "your_lora.safetensors",
               "strength_model": 0
             }
+          },
+          {
+            "id": 44,
+            "type": "PromptSectionsCond",
+            "pos": [
+              500,
+              0
+            ],
+            "size": [
+              380,
+              260
+            ],
+            "flags": {
+              "pinned": true
+            },
+            "order": 19,
+            "mode": 0,
+            "properties": {
+              "promptSectionsOrder": 2,
+              "Node name for S&R": "PromptSectionsCond"
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 119
+              },
+              {
+                "label": "quality",
+                "localized_name": "quality",
+                "name": "quality",
+                "type": "STRING",
+                "widget": {
+                  "name": "quality"
+                },
+                "link": 120
+              },
+              {
+                "label": "style 1",
+                "localized_name": "style_1",
+                "name": "style_1",
+                "type": "STRING",
+                "widget": {
+                  "name": "style_1"
+                },
+                "link": 121
+              },
+              {
+                "label": "style 2",
+                "localized_name": "style_2",
+                "name": "style_2",
+                "type": "STRING",
+                "widget": {
+                  "name": "style_2"
+                },
+                "link": 122
+              },
+              {
+                "label": "style 3",
+                "localized_name": "style_3",
+                "name": "style_3",
+                "shape": 7,
+                "type": "STRING",
+                "widget": {
+                  "name": "style_3"
+                },
+                "link": null
+              },
+              {
+                "label": "positive prompt",
+                "localized_name": "prompt",
+                "name": "prompt",
+                "shape": 7,
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 123
+              },
+              {
+                "label": "negative prompt",
+                "localized_name": "negative_prompt",
+                "name": "negative_prompt",
+                "shape": 7,
+                "type": "STRING",
+                "widget": {
+                  "name": "negative_prompt"
+                },
+                "link": 128
+              }
+            ],
+            "outputs": [
+              {
+                "label": "style 1",
+                "localized_name": "style 1",
+                "name": "style 1",
+                "type": "CONDITIONING",
+                "links": [
+                  129,
+                  150,
+                  152
+                ]
+              },
+              {
+                "label": "style 2",
+                "localized_name": "style 2",
+                "name": "style 2",
+                "type": "CONDITIONING",
+                "links": [
+                  151,
+                  153
+                ]
+              },
+              {
+                "label": "style 3",
+                "localized_name": "style 3",
+                "name": "style 3",
+                "type": "CONDITIONING",
+                "links": []
+              },
+              {
+                "label": "negative",
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  133,
+                  134,
+                  135
+                ]
+              }
+            ],
+            "title": "Prompt",
+            "widgets_values": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "quality": "",
+              "style_1": "",
+              "style_2": "",
+              "style_3": "",
+              "prompt": "",
+              "negative_prompt": ""
+            },
+            "color": "#232",
+            "bgcolor": "#353"
+          },
+          {
+            "id": 45,
+            "type": "MinesPickStyle",
+            "pos": [
+              500,
+              320
+            ],
+            "size": [
+              380,
+              100
+            ],
+            "flags": {
+              "pinned": true
+            },
+            "order": 20,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "MinesPickStyle"
+            },
+            "inputs": [
+              {
+                "localized_name": "style",
+                "name": "style",
+                "type": "INT",
+                "widget": {
+                  "name": "style"
+                },
+                "link": 124
+              },
+              {
+                "localized_name": "style_1",
+                "name": "style_1",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 150
+              },
+              {
+                "localized_name": "style_2",
+                "name": "style_2",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 151
+              },
+              {
+                "localized_name": "style_3",
+                "name": "style_3",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  130
+                ]
+              }
+            ],
+            "title": "Hires style",
+            "widgets_values": [
+              1
+            ],
+            "widgets_values_named": {
+              "style": 1
+            }
+          },
+          {
+            "id": 46,
+            "type": "MinesPickStyle",
+            "pos": [
+              500,
+              480
+            ],
+            "size": [
+              380,
+              100
+            ],
+            "flags": {
+              "pinned": true
+            },
+            "order": 21,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "MinesPickStyle"
+            },
+            "inputs": [
+              {
+                "localized_name": "style",
+                "name": "style",
+                "type": "INT",
+                "widget": {
+                  "name": "style"
+                },
+                "link": 125
+              },
+              {
+                "localized_name": "style_1",
+                "name": "style_1",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 152
+              },
+              {
+                "localized_name": "style_2",
+                "name": "style_2",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 153
+              },
+              {
+                "localized_name": "style_3",
+                "name": "style_3",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  131
+                ]
+              }
+            ],
+            "title": "Face style",
+            "widgets_values": [
+              1
+            ],
+            "widgets_values_named": {
+              "style": 1
+            }
+          },
+          {
+            "id": 47,
+            "type": "VAEDecode",
+            "pos": [
+              1340,
+              880
+            ],
+            "size": [
+              380,
+              60
+            ],
+            "flags": {
+              "pinned": true
+            },
+            "order": 22,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 154
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 155
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  156
+                ]
+              }
+            ],
+            "title": "Decode"
           }
         ],
         "groups": [
@@ -2712,9 +2771,9 @@
             "title": "Previews",
             "bounding": [
               900,
-              -740,
-              1340,
-              620
+              -820,
+              1260,
+              720
             ],
             "color": "#3f789e",
             "flags": {}
@@ -2723,58 +2782,58 @@
             "id": 1,
             "title": "1 · Models",
             "bounding": [
-              -20,
+              60,
               -80,
               420,
-              1920
+              1520
+            ],
+            "color": "#3f789e",
+            "flags": {}
+          },
+          {
+            "id": 2,
+            "title": "2 · Prompt",
+            "bounding": [
+              480,
+              -80,
+              420,
+              1520
             ],
             "color": "#3f789e",
             "flags": {}
           },
           {
             "id": 3,
-            "title": "2 · Prompt",
+            "title": "3 · Sampling",
             "bounding": [
-              440,
+              900,
               -80,
               420,
-              1920
+              1520
             ],
             "color": "#3f789e",
             "flags": {}
           },
           {
             "id": 4,
-            "title": "3 · Sampling",
+            "title": "4 · Hires fix",
             "bounding": [
-              900,
+              1320,
               -80,
               420,
-              1920
+              1520
             ],
             "color": "#3f789e",
             "flags": {}
           },
           {
             "id": 5,
-            "title": "4 · Hires fix",
-            "bounding": [
-              1360,
-              -80,
-              420,
-              1920
-            ],
-            "color": "#3f789e",
-            "flags": {}
-          },
-          {
-            "id": 6,
             "title": "5 · Face",
             "bounding": [
-              1820,
+              1740,
               -80,
               420,
-              1920
+              1520
             ],
             "color": "#3f789e",
             "flags": {}
@@ -2804,14 +2863,6 @@
             "target_id": 21,
             "target_slot": 2,
             "type": "CLIP"
-          },
-          {
-            "id": 32,
-            "origin_id": 13,
-            "origin_slot": 0,
-            "target_id": 14,
-            "target_slot": 3,
-            "type": "LATENT"
           },
           {
             "id": 33,
@@ -2846,46 +2897,6 @@
             "type": "MODEL"
           },
           {
-            "id": 37,
-            "origin_id": 16,
-            "origin_slot": 0,
-            "target_id": 17,
-            "target_slot": 3,
-            "type": "LATENT"
-          },
-          {
-            "id": 38,
-            "origin_id": 17,
-            "origin_slot": 0,
-            "target_id": 18,
-            "target_slot": 0,
-            "type": "LATENT"
-          },
-          {
-            "id": 39,
-            "origin_id": 10,
-            "origin_slot": 0,
-            "target_id": 18,
-            "target_slot": 1,
-            "type": "VAE"
-          },
-          {
-            "id": 40,
-            "origin_id": 15,
-            "origin_slot": 0,
-            "target_id": 19,
-            "target_slot": 0,
-            "type": "IMAGE"
-          },
-          {
-            "id": 41,
-            "origin_id": 18,
-            "origin_slot": 0,
-            "target_id": 19,
-            "target_slot": 1,
-            "type": "IMAGE"
-          },
-          {
             "id": 42,
             "origin_id": 19,
             "origin_slot": 0,
@@ -2908,118 +2919,6 @@
             "target_id": 21,
             "target_slot": 3,
             "type": "VAE"
-          },
-          {
-            "id": 45,
-            "origin_id": 20,
-            "origin_slot": 0,
-            "target_id": 21,
-            "target_slot": 6,
-            "type": "BBOX_DETECTOR"
-          },
-          {
-            "id": 46,
-            "origin_id": 20,
-            "origin_slot": 1,
-            "target_id": 21,
-            "target_slot": 8,
-            "type": "SEGM_DETECTOR"
-          },
-          {
-            "id": 47,
-            "origin_id": 19,
-            "origin_slot": 0,
-            "target_id": 22,
-            "target_slot": 0,
-            "type": "IMAGE"
-          },
-          {
-            "id": 48,
-            "origin_id": 21,
-            "origin_slot": 0,
-            "target_id": 22,
-            "target_slot": 1,
-            "type": "IMAGE"
-          },
-          {
-            "id": 63,
-            "origin_id": -10,
-            "origin_slot": 5,
-            "target_id": 9,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
-            "id": 64,
-            "origin_id": -10,
-            "origin_slot": 6,
-            "target_id": 12,
-            "target_slot": 1,
-            "type": "COMBO"
-          },
-          {
-            "id": 65,
-            "origin_id": -10,
-            "origin_slot": 7,
-            "target_id": 12,
-            "target_slot": 2,
-            "type": "FLOAT"
-          },
-          {
-            "id": 70,
-            "origin_id": -10,
-            "origin_slot": 13,
-            "target_id": 14,
-            "target_slot": 5,
-            "type": "INT"
-          },
-          {
-            "id": 71,
-            "origin_id": -10,
-            "origin_slot": 14,
-            "target_id": 14,
-            "target_slot": 6,
-            "type": "FLOAT"
-          },
-          {
-            "id": 72,
-            "origin_id": -10,
-            "origin_slot": 14,
-            "target_id": 17,
-            "target_slot": 6,
-            "type": "FLOAT"
-          },
-          {
-            "id": 73,
-            "origin_id": -10,
-            "origin_slot": 15,
-            "target_id": 19,
-            "target_slot": 2,
-            "type": "BOOLEAN"
-          },
-          {
-            "id": 74,
-            "origin_id": -10,
-            "origin_slot": 17,
-            "target_id": 16,
-            "target_slot": 2,
-            "type": "FLOAT"
-          },
-          {
-            "id": 75,
-            "origin_id": -10,
-            "origin_slot": 18,
-            "target_id": 17,
-            "target_slot": 9,
-            "type": "FLOAT"
-          },
-          {
-            "id": 77,
-            "origin_id": -10,
-            "origin_slot": 20,
-            "target_id": 22,
-            "target_slot": 2,
-            "type": "BOOLEAN"
           },
           {
             "id": 92,
@@ -3054,150 +2953,6 @@
             "type": "MODEL"
           },
           {
-            "id": 97,
-            "origin_id": -10,
-            "origin_slot": 10,
-            "target_id": 13,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
-            "id": 98,
-            "origin_id": -10,
-            "origin_slot": 11,
-            "target_id": 13,
-            "target_slot": 1,
-            "type": "INT"
-          },
-          {
-            "id": 100,
-            "origin_id": -10,
-            "origin_slot": 22,
-            "target_id": 21,
-            "target_slot": 19,
-            "type": "FLOAT"
-          },
-          {
-            "id": 119,
-            "origin_id": 27,
-            "origin_slot": 0,
-            "target_id": 41,
-            "target_slot": 0,
-            "type": "CLIP"
-          },
-          {
-            "id": 120,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 41,
-            "target_slot": 6,
-            "type": "STRING"
-          },
-          {
-            "id": 121,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 41,
-            "target_slot": 7,
-            "type": "STRING"
-          },
-          {
-            "id": 122,
-            "origin_id": -10,
-            "origin_slot": 2,
-            "target_id": 41,
-            "target_slot": 8,
-            "type": "STRING"
-          },
-          {
-            "id": 123,
-            "origin_id": -10,
-            "origin_slot": 3,
-            "target_id": 41,
-            "target_slot": 9,
-            "type": "STRING"
-          },
-          {
-            "id": 124,
-            "origin_id": -10,
-            "origin_slot": 19,
-            "target_id": 41,
-            "target_slot": 10,
-            "type": "INT"
-          },
-          {
-            "id": 125,
-            "origin_id": -10,
-            "origin_slot": 23,
-            "target_id": 41,
-            "target_slot": 11,
-            "type": "INT"
-          },
-          {
-            "id": 127,
-            "origin_id": 27,
-            "origin_slot": 0,
-            "target_id": 42,
-            "target_slot": 0,
-            "type": "CLIP"
-          },
-          {
-            "id": 128,
-            "origin_id": -10,
-            "origin_slot": 4,
-            "target_id": 42,
-            "target_slot": 6,
-            "type": "STRING"
-          },
-          {
-            "id": 129,
-            "origin_id": 41,
-            "origin_slot": 0,
-            "target_id": 14,
-            "target_slot": 1,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 130,
-            "origin_id": 41,
-            "origin_slot": 1,
-            "target_id": 17,
-            "target_slot": 1,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 131,
-            "origin_id": 41,
-            "origin_slot": 2,
-            "target_id": 21,
-            "target_slot": 4,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 133,
-            "origin_id": 42,
-            "origin_slot": 0,
-            "target_id": 14,
-            "target_slot": 2,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 134,
-            "origin_id": 42,
-            "origin_slot": 1,
-            "target_id": 17,
-            "target_slot": 2,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 135,
-            "origin_id": 42,
-            "origin_slot": 2,
-            "target_id": 21,
-            "target_slot": 5,
-            "type": "CONDITIONING"
-          },
-          {
             "id": 137,
             "origin_id": 22,
             "origin_slot": 0,
@@ -3212,6 +2967,238 @@
             "target_id": 43,
             "target_slot": 0,
             "type": "MODEL"
+          },
+          {
+            "id": 32,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 8,
+            "type": "LATENT"
+          },
+          {
+            "id": 40,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 45,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 28,
+            "type": "BBOX_DETECTOR"
+          },
+          {
+            "id": 46,
+            "origin_id": 20,
+            "origin_slot": 1,
+            "target_id": 21,
+            "target_slot": 32,
+            "type": "SEGM_DETECTOR"
+          },
+          {
+            "id": 47,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 48,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 149,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 8,
+            "type": "LATENT"
+          },
+          {
+            "id": 119,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": 44,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 129,
+            "origin_id": 44,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 6,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 133,
+            "origin_id": 44,
+            "origin_slot": 3,
+            "target_id": 14,
+            "target_slot": 7,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 134,
+            "origin_id": 44,
+            "origin_slot": 3,
+            "target_id": 17,
+            "target_slot": 7,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 135,
+            "origin_id": 44,
+            "origin_slot": 3,
+            "target_id": 21,
+            "target_slot": 13,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 150,
+            "origin_id": 44,
+            "origin_slot": 0,
+            "target_id": 45,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 151,
+            "origin_id": 44,
+            "origin_slot": 1,
+            "target_id": 45,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 152,
+            "origin_id": 44,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 153,
+            "origin_id": 44,
+            "origin_slot": 1,
+            "target_id": 46,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 130,
+            "origin_id": 45,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 6,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 131,
+            "origin_id": 46,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 12,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 154,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 47,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 155,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 47,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 156,
+            "origin_id": 47,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 120,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 44,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 121,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 44,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 122,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 44,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 123,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 44,
+            "target_slot": 5,
+            "type": "STRING"
+          },
+          {
+            "id": 128,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 44,
+            "target_slot": 6,
+            "type": "STRING"
+          },
+          {
+            "id": 63,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 64,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 12,
+            "target_slot": 1,
+            "type": "COMBO"
+          },
+          {
+            "id": 65,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 12,
+            "target_slot": 2,
+            "type": "FLOAT"
           },
           {
             "id": 139,
@@ -3230,27 +3217,123 @@
             "type": "FLOAT"
           },
           {
+            "id": 97,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 98,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
             "id": 141,
             "origin_id": -10,
             "origin_slot": 12,
             "target_id": 14,
-            "target_slot": 4,
+            "target_slot": 1,
             "type": "INT"
+          },
+          {
+            "id": 70,
+            "origin_id": -10,
+            "origin_slot": 13,
+            "target_id": 14,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 71,
+            "origin_id": -10,
+            "origin_slot": 14,
+            "target_id": 14,
+            "target_slot": 3,
+            "type": "FLOAT"
+          },
+          {
+            "id": 72,
+            "origin_id": -10,
+            "origin_slot": 14,
+            "target_id": 17,
+            "target_slot": 3,
+            "type": "FLOAT"
+          },
+          {
+            "id": 73,
+            "origin_id": -10,
+            "origin_slot": 15,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "BOOLEAN"
           },
           {
             "id": 142,
             "origin_id": -10,
             "origin_slot": 16,
             "target_id": 17,
-            "target_slot": 4,
+            "target_slot": 1,
             "type": "INT"
+          },
+          {
+            "id": 74,
+            "origin_id": -10,
+            "origin_slot": 17,
+            "target_id": 16,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 75,
+            "origin_id": -10,
+            "origin_slot": 18,
+            "target_id": 17,
+            "target_slot": 9,
+            "type": "FLOAT"
+          },
+          {
+            "id": 124,
+            "origin_id": -10,
+            "origin_slot": 19,
+            "target_id": 45,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 77,
+            "origin_id": -10,
+            "origin_slot": 20,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "BOOLEAN"
           },
           {
             "id": 143,
             "origin_id": -10,
             "origin_slot": 21,
             "target_id": 21,
+            "target_slot": 7,
+            "type": "INT"
+          },
+          {
+            "id": 100,
+            "origin_id": -10,
+            "origin_slot": 22,
+            "target_id": 21,
             "target_slot": 14,
+            "type": "FLOAT"
+          },
+          {
+            "id": 125,
+            "origin_id": -10,
+            "origin_slot": 23,
+            "target_id": 46,
+            "target_slot": 0,
             "type": "INT"
           },
           {
@@ -3258,7 +3341,7 @@
             "origin_id": -10,
             "origin_slot": 24,
             "target_id": 21,
-            "target_slot": 34,
+            "target_slot": 30,
             "type": "INT"
           }
         ],

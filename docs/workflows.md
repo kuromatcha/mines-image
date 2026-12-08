@@ -3,23 +3,24 @@
 Setting names match the settings node. Values in **bold** are what the workflows are saved with. Each workflow's **Guide** note has the short version of this page.
 
 - [Mine's Anima](#mines-anima)
+- [Mine's Anima Turbo](#mines-anima-turbo)
 - [Mine's Anima LLLite](#mines-anima-lllite)
 - [Mine's Anima Inpaint](#mines-anima-inpaint)
 - [Mine's Cutout](#mines-cutout)
 - [Routine](#routine)
 
-## Shared by the three Anima workflows
+## Shared by the Anima workflows
 
 | Setting | Notes |
 |---|---|
 | model | The Anima checkpoint. |
 | lora, lora strength | Applies to every stage. Strength 0 = off, but the file must exist: see [setup](setup.md#lora). |
-| steps, cfg | **30**, **4**. |
+| steps, cfg | **30**, **4** (Turbo: **8**, **1**). |
 
 Inside the subgraph (double-click the settings node to open it):
 
-- Sampler **er_sde**, scheduler **simple**, shift **3**.
-- Seeds are random. To keep one, set *Sample* to *fixed* (also *Sample hires* and the detailers). In Mine's Anima the seeds are on the settings node instead.
+- Sampler **er_sde** (Turbo: **euler**), scheduler **simple**, shift **3**.
+- Seeds are random. To keep one, set *Sample* to *fixed* (also *Sample hires* and *Face detailer*). In Mine's Anima and Turbo the seeds are on the settings node instead.
 - The text encoder, VAE, LLLite file and detectors are picked on the *Load …* nodes.
 - The *Previews* group keeps each stage's picture.
 
@@ -37,18 +38,7 @@ Text to image.
 
 **style 1** is used by the first pass. The **style** under *hires fix* and the one under *face detailer* pick 1 or 2 for that stage.
 
-### Dropping tags
-
-Two nodes inside the subgraph can remove tags for some passes and keep them for others: *Prompt per pass (positive)* for the positive prompt and *Negative prompt per pass* for the negative prompt. Each has its own tag list and switches.
-
-| On each node | Saved value | Notes |
-|---|---|---|
-| `drop_tags` | empty | Tags separated by commas. Whole tags only; letter case is ignored. |
-| `drop_first_pass`, `drop_hires`, `drop_face`, `drop_hands` | **off** | On = that pass gets the prompt without those tags. |
-
-Quality and the styles are not filtered.
-
-When you run, each pass is encoded on its own, so changing a style or a tag list re-runs only the passes that use it.
+Inside the subgraph, *Prompt* encodes both styles and the negative prompt, and *Hires style* and *Face style* pass on the style picked for their stage. One negative prompt serves every pass. When you run, each style is encoded on its own, so changing style 2 re-runs only the passes set to style 2.
 
 ### Settings
 
@@ -68,9 +58,20 @@ When you run, each pass is encoded on its own, so changing a style or a tag list
 
 The fields listed under a switch sit right below it on the settings node. Batch size is fixed at 1. The hires fix steps (15) and the other detailer values (guide size, detection, steps) are on the *Sample hires* and *Face detailer* nodes inside the subgraph.
 
+## Mine's Anima Turbo
+
+Mine's Anima for the **Anima Turbo** checkpoint, a distilled model that needs far fewer steps. The prompt fields, switches and seeds are the same as in Mine's Anima.
+
+| Setting | Saved value | Notes |
+|---|---|---|
+| model | **anima-turbo-v1.1.safetensors** | See [setup](setup.md#3-download-the-models). |
+| steps, cfg | **8**, **1** | Turbo is distilled for few steps at cfg 1. |
+
+Inside the subgraph the samplers use **euler** / **simple**. The hires pass and the face detailer also run **8** steps.
+
 ## Mine's Anima LLLite
 
-An image that follows a control image. The control image sets the composition; the prompt sets everything else. The prompt fields, [tag dropping](#dropping-tags) and the hires fix and detailer switches are the same as in Mine's Anima.
+An image that follows a control image. The control image sets the composition; the prompt sets everything else. The prompt fields and the hires fix and face detailer switches are the same as in Mine's Anima.
 
 ### Control image
 
@@ -88,7 +89,7 @@ An image that follows a control image. The control image sets the composition; t
 | control strength | **0.8** | Lower = looser lines. |
 | control end | **0.6** | Share of the steps the lines are held for. Lower = more freedom in details, 1 = traced. |
 | hires fix, hires scale, hires denoise | **on**, **1.5**, **0.4** | As in Mine's Anima. |
-| face detailer, hand detailer | **on**, **on** | Denoise is set inside the subgraph: 0.3 for faces, 0.2 for hands. |
+| face detailer | **on** | Denoise is set inside the subgraph: 0.3. |
 
 ## Mine's Anima Inpaint
 
@@ -96,15 +97,7 @@ Redraws a masked area. The area is cut out with its surroundings, redrawn at ful
 
 ### Mask
 
-Two sources, picked with **use saved mask** on the settings node:
-
-| use saved mask | Mask comes from |
-|---|---|
-| **off** | The mask painted on *Image*: right-click it → **Open in MaskEditor**, paint the area to redraw, save. |
-| on | *Saved mask*, a mask image saved earlier. White = redrawn. Channel **red** for a black-and-white mask, **alpha** for an image whose redrawn area is transparent. A mask of another size is stretched to the picture. |
-
-- *Mask preview* shows the mask the run used, white on black. To keep a painted mask, right-click the preview → **Save Image**. Next time upload that file on *Saved mask* (channel red) and turn **use saved mask** on.
-- *Saved mask* must name an existing image even while **use saved mask** is off; it is then not loaded. The workflow is saved with `example.png` there.
+- Right-click *Image* → **Open in MaskEditor**, paint the area to redraw, save.
 - Cover the whole thing you replace and a little around it.
 - Running without a painted mask stops with *The mask is empty*.
 
@@ -119,7 +112,6 @@ Two sources, picked with **use saved mask** on the settings node:
 
 | Setting | Saved value | Notes |
 |---|---|---|
-| use saved mask | **off** | See [Mask](#mask). |
 | model | | The checkpoint the picture was made with. The LLLite was trained on anima-base-v1.0; finetunes work. |
 | megapixels | **1** | Size the cut is redrawn at. Up to 2.3 for a large area. |
 | context | **2** | Size of the cut as a multiple of the masked area. Higher matches the picture better; lower gives more detail. Small masks get at least 256 px. |
@@ -166,14 +158,13 @@ Cuts the character out of an anime or illustration picture. The picture is upsca
 
 ## Routine
 
-**Anima and LLLite**
+**Anima, Turbo and LLLite**
 
-1. Test with hires fix and the detailers off until the composition and colors are right.
-2. Fix the seed in *Sample*, turn hires fix and the detailers on, and run.
+1. Test with hires fix and the face detailer off until the composition and colors are right.
+2. Fix the seed (on the settings node in Anima and Turbo, in *Sample* in LLLite), turn hires fix and the face detailer on, and run.
 
 **Inpaint**
 
 1. Paint the mask, write the prompt, run.
 2. Run again for another seed. Wrong shape: change the prompt. Visible seam: more blend edge or context.
 3. For the next area, load the result as the image and paint again.
-4. To redraw the same area on another picture, save the mask from *Mask preview* and use it as *Saved mask*.
