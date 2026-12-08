@@ -278,7 +278,7 @@
         1024,
         0,
         30,
-        4.0,
+        4,
         true,
         0,
         1.5,
@@ -286,7 +286,7 @@
         1,
         true,
         0,
-        0.4,
+        0.35,
         2,
         2
       ],
@@ -305,7 +305,7 @@
         "height": 1024,
         "seed": 0,
         "steps": 30,
-        "cfg": 4.0,
+        "cfg": 4,
         "hires_on": true,
         "seed_hires": 0,
         "scale": 1.5,
@@ -313,7 +313,7 @@
         "style": 1,
         "face_on": true,
         "seed_face": 0,
-        "face_denoise": 0.4,
+        "face_denoise": 0.35,
         "style_face": 2,
         "cycle": 2
       }
@@ -391,10 +391,10 @@
       "outputs": [],
       "title": "Guide",
       "widgets_values": [
-        "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.4: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt* encodes both styles and the negative prompt; *Hires style* and *Face style* pick which style each later pass uses. One negative prompt serves every pass.\n- Changing style 2 re-runs only the passes set to style 2.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
+        "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.35: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt* encodes both styles and the negative prompt; *Hires style* and *Face style* pick which style each later pass uses. One negative prompt serves every pass.\n- Changing style 2 re-runs only the passes set to style 2.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps 10): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
       ],
       "widgets_values_named": {
-        "text": "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.4: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt* encodes both styles and the negative prompt; *Hires style* and *Face style* pick which style each later pass uses. One negative prompt serves every pass.\n- Changing style 2 re-runs only the passes set to style 2.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
+        "text": "# Guide\n\n## Prompt\n- Each style is **quality** + that **style** (artist tags) + **positive prompt**.\n- **style 1** is used by the first pass. **style** under *hires fix* and under *face detailer* picks 1 or 2 for that stage.\n- An empty style is just quality + positive prompt.\n\n## Settings\n- **model**: Anima checkpoint. **lora 1** / **lora 2**, each with a **strength**: 0 = off. Both apply to every stage. Each name must be a file that exists, even at strength 0.\n- **width** / **height**: size of the first pass.\n- **steps** 30 · **cfg** 4\n- **hires fix**: upscales the latent by **scale** (1.5) and resamples at **denoise** (0.4). Off = much faster, for testing.\n- **face detailer**: redraws faces. **denoise** 0.35: higher = more change. **cycles**: how many times each face is redrawn. Off if there are no faces in the picture.\n- **seed** (first pass), and a **seed** under hires fix and under face detailer: one per pass. The button in each field switches between fixed and randomize.\n\n## Previews\n- Inside the subgraph, the *Previews* group keeps each stage's picture: first pass, after hires fix, after face detailer. *Result* has the final picture.\n\n## Inside the subgraph\n- *Prompt* encodes both styles and the negative prompt; *Hires style* and *Face style* pick which style each later pass uses. One negative prompt serves every pass.\n- Changing style 2 re-runs only the passes set to style 2.\n- er_sde / simple · shift 3\n- Hires fix steps (15): the *Sample hires* node.\n- Detailer settings (guide size, detection, steps 10): the *Face detailer* node.\n- Text encoder, VAE, detectors: the *Load …* nodes.\n\n## Routine\n1. Test with hires fix and the face detailer off until the composition and colors are right.\n2. Set **seed** to fixed, turn hires fix and the face detailer on, run.\n\nNeeds Impact Pack, SesquiLSR and mine's pack.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -2076,11 +2076,11 @@
               1024,
               0,
               "randomize",
-              15,
+              10,
               4,
               "er_sde",
               "simple",
-              0.4,
+              0.35,
               5,
               false,
               true,
@@ -2107,11 +2107,11 @@
               "max_size": 1024,
               "seed": 0,
               "control_after_generate": "randomize",
-              "steps": 15,
+              "steps": 10,
               "cfg": 4,
               "sampler_name": "er_sde",
               "scheduler": "simple",
-              "denoise": 0.4,
+              "denoise": 0.35,
               "feather": 5,
               "noise_mask": false,
               "force_inpaint": true,

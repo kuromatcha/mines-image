@@ -53,10 +53,10 @@ Inside the subgraph, *Prompt* encodes both styles and the negative prompt, and *
 | hires fix: denoise | **0.4** | Higher = more change. |
 | face detailer | **on** | Redraws faces at 1024. Turn off if the picture has none. |
 | face detailer: seed | **0**, random | Seed of the face pass. |
-| face detailer: denoise | **0.4** | Higher = more change. |
+| face detailer: denoise | **0.35** | Higher = more change. |
 | face detailer: cycles | **2** | How many times each face is redrawn. |
 
-The fields listed under a switch sit right below it on the settings node. Batch size is fixed at 1. The hires fix steps (15) and the other detailer values (guide size, detection, steps) are on the *Sample hires* and *Face detailer* nodes inside the subgraph.
+The fields listed under a switch sit right below it on the settings node. Batch size is fixed at 1. The hires fix steps (15) and the other detailer values (guide size, detection, 10 steps) are on the *Sample hires* and *Face detailer* nodes inside the subgraph.
 
 ## Mine's Anima Turbo
 
@@ -89,7 +89,7 @@ An image that follows a control image. The control image sets the composition; t
 | control strength | **0.8** | Lower = looser lines. |
 | control end | **0.6** | Share of the steps the lines are held for. Lower = more freedom in details, 1 = traced. |
 | hires fix, hires scale, hires denoise | **on**, **1.5**, **0.4** | As in Mine's Anima. |
-| face detailer | **on** | Denoise is set inside the subgraph: 0.3. |
+| face detailer | **on** | Steps and denoise are set inside the subgraph: 10 steps, 0.35. |
 
 ## Mine's Anima Inpaint
 
